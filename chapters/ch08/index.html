@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Water Cycle — EC-6 Science Chapter 8</title>
+<meta name="description" content="Grade 5 science (TEKS 5.8B): evaporation, transpiration, condensation, precipitation and collection move the same water round and round.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Cpath d='M32 8C32 8 16 28 16 40a16 16 0 0 0 32 0C48 28 32 8 32 8z' fill='%2386c9e8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.35rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:680px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}.mint{color:var(--mint);font-weight:700}
+.diagwrap{width:min(620px,94%);margin:0 auto}
+.diagwrap svg{width:100%;height:auto;display:block}
+.mini{display:inline-block;width:min(300px,80vw);vertical-align:middle}
+.mini svg{width:100%;height:auto;display:block}
+.quizmini{display:inline-block;width:min(240px,60vw);vertical-align:middle;margin:6px 0 2px}
+.quizmini svg{width:100%;height:auto;display:block}
+.diaglabel{font-size:.88rem;color:var(--dim);text-align:center;margin-top:-6px}
+.diaglabel b{color:var(--chalk)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--dim)}
+.legend .sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.card{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px}
+.card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--task);margin-bottom:6px}
+.card p{margin:4px 0 0;color:var(--dim);line-height:1.45}
+.card p b{color:var(--chalk)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 210px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard.c2 .n{background:var(--blue)} .stepcard.c3 .n{background:var(--mint)} .stepcard.c4 .n{background:var(--coral)}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+.vocab{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vocab .v{border:1.5px solid var(--edge);border-radius:999px;padding:7px 14px;font-size:.9rem;background:rgba(0,0,0,.2);color:var(--dim)}
+.vocab .v b{color:var(--chalk)}
+/* SVG animation (Papermorph-style living diagrams) */
+.sunspin{transform-box:fill-box;transform-origin:center;animation:sunspin 16s linear infinite}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.cloud-drift{animation:drift 4s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-5px)}to{transform:translateX(9px)}}
+.vapor-rise{animation:rise 2.2s ease-in-out infinite}
+.vapor-rise.d2{animation-delay:1.1s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.rain-fall{animation:fall 1.1s linear infinite}
+.rain-fall.d2{animation-delay:.35s}.rain-fall.d3{animation-delay:.7s}
+@keyframes fall{0%{opacity:0;transform:translateY(-8px)}25%{opacity:1}100%{opacity:0;transform:translateY(18px)}}
+.flowdash{stroke-dasharray:10 8;animation:dashmove 1.1s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.sunspin,.cloud-drift,.vapor-rise,.rain-fall,.flowdash{animation:none}.step{transition:none}}
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-family:Georgia,serif;font-size:1.15rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 18px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Science <span class="chn">· Chapter 8</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>The Water Cycle</h1>
+  <p class="submeta">Grade 5 Science · <span class="teks">TEKS 5.8B</span> · The same water moves up, across, and down — round and round.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard helpers) ---------- */
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+/*
+ * A living landscape: sun, lake, hill, plant, cloud.
+ * o.sun 0..2 (ray strength), o.vapor 0..2 (1=lake, 2=lake+plant),
+ * o.cloud 0..2 (1=forming droplets, 2=big), o.rain ''|'rain'|'snow',
+ * o.collect downhill flow to the lake, o.labels show word labels.
+ */
+function landscapeSVG(o) {
+  o = o || {};
+  var sun = o.sun || 0, vapor = o.vapor || 0, cloud = o.cloud || 0;
+  var rain = o.rain || '', collect = !!o.collect, showLabels = !!o.labels;
+  var s = '';
+  /* sun */
+  var sx = 548, sy = 64;
+  if (sun > 0) {
+    var rays = sun >= 2 ? 8 : 6, rl = sun >= 2 ? 26 : 17;
+    var rg = '<g class="sunspin" stroke="#f0b45a" stroke-width="4" stroke-linecap="round">';
+    for (var i = 0; i < rays; i++) {
+      var a = (i / rays) * 2 * Math.PI;
+      rg += '<line x1="' + (sx + Math.cos(a) * 34) + '" y1="' + (sy + Math.sin(a) * 34) +
+        '" x2="' + (sx + Math.cos(a) * (34 + rl)) + '" y2="' + (sy + Math.sin(a) * (34 + rl)) + '"></line>';
+    }
+    s += rg + '</g>';
+  }
+  s += '<circle cx="' + sx + '" cy="' + sy + '" r="26" fill="#f0b45a" stroke="#f4efe2" stroke-width="2"></circle>';
+  if (sun >= 2) s += '<circle cx="' + sx + '" cy="' + sy + '" r="36" fill="none" stroke="#f0b45a" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"></circle>';
+  if (showLabels && sun > 0) s += '<text x="' + sx + '" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#f0b45a">Sun heats</text>';
+  /* clouds */
+  if (cloud >= 1) {
+    var big = cloud >= 2;
+    s += '<g class="cloud-drift">';
+    s += '<ellipse cx="225" cy="78" rx="' + (big ? 105 : 78) + '" ry="' + (big ? 38 : 28) + '" fill="#f4efe2" fill-opacity=".92" stroke="#b9c6bc" stroke-width="2"></ellipse>';
+    s += '<ellipse cx="275" cy="62" rx="' + (big ? 70 : 52) + '" ry="' + (big ? 32 : 24) + '" fill="#f4efe2" fill-opacity=".92" stroke="#b9c6bc" stroke-width="2"></ellipse>';
+    if (big) s += '<ellipse cx="430" cy="92" rx="72" ry="28" fill="#f4efe2" fill-opacity=".85" stroke="#b9c6bc" stroke-width="2"></ellipse>';
+    if (!big) {
+      var dots = [[195, 78], [225, 84], [255, 76], [215, 68], [245, 88]];
+      for (var d = 0; d < dots.length; d++) {
+        s += '<circle cx="' + dots[d][0] + '" cy="' + dots[d][1] + '" r="5" fill="#86c9e8" stroke="#f4efe2" stroke-width="1"></circle>';
+      }
+    }
+    s += '</g>';
+    if (showLabels) s += '<text x="235" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#f4efe2">' + (big ? 'Cloud' : 'Cloud forming') + '</text>';
+  }
+  /* hills, ground, lake, river */
+  s += '<path d="M0 300 Q180 235 360 272 Q520 300 640 268 L640 360 L0 360 Z" fill="#2e4a3a" stroke="#8fd6b0" stroke-width="2"></path>';
+  s += '<path d="M0 322 Q220 292 640 322 L640 360 L0 360 Z" fill="#24382c" stroke="none"></path>';
+  s += '<ellipse cx="255" cy="318" rx="125" ry="24" fill="#86c9e8" fill-opacity=".75" stroke="#f4efe2" stroke-width="2"></ellipse>';
+  s += '<path d="M380 278 Q340 300 330 318" fill="none" stroke="#86c9e8" stroke-width="9" stroke-linecap="round" opacity=".8"></path>';
+  if (showLabels) s += '<text x="255" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2e29">Lake / ocean</text>';
+  /* plant / tree */
+  var px = 105;
+  s += '<rect x="' + (px - 6) + '" y="228" width="12" height="62" rx="5" fill="#a97c50" stroke="#f4efe2" stroke-width="1.5"></rect>';
+  s += '<circle cx="' + px + '" cy="196" r="34" fill="#8fd6b0" fill-opacity=".85" stroke="#f4efe2" stroke-width="2"></circle>';
+  s += '<circle cx="' + (px - 26) + '" cy="214" r="22" fill="#8fd6b0" fill-opacity=".75" stroke="#f4efe2" stroke-width="2"></circle>';
+  s += '<circle cx="' + (px + 27) + '" cy="212" r="21" fill="#8fd6b0" fill-opacity=".75" stroke="#f4efe2" stroke-width="2"></circle>';
+  s += '<path d="M70 296 l6 -14 M78 296 l0 -16 M86 296 l-6 -13 M470 300 l6 -14 M478 300 l0 -16 M486 300 l-6 -13" stroke="#8fd6b0" stroke-width="3" stroke-linecap="round" fill="none"></path>';
+  if (showLabels) s += '<text x="' + px + '" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#8fd6b0">Plant</text>';
+  /* vapour rising from lake */
+  if (vapor >= 1) {
+    var vx = [200, 245, 295], vi;
+    for (vi = 0; vi < vx.length; vi++) {
+      s += '<path class="vapor-rise' + (vi === 1 ? ' d2' : '') + '" d="M' + vx[vi] + ' 292 q10 -18 0 -34 q-10 -16 0 -32" fill="none" stroke="#86c9e8" stroke-width="4" stroke-linecap="round" opacity=".85"></path>';
+    }
+    s += '<polygon points="200,218 192,234 208,234" fill="#86c9e8"></polygon>';
+    if (showLabels) s += '<text x="300" y="210" font-size="15" font-weight="700" fill="#86c9e8">water vapour ↑</text>';
+  }
+  /* vapour rising from plant leaves (transpiration) */
+  if (vapor >= 2) {
+    s += '<path class="vapor-rise d2" d="M' + px + ' 168 q9 -16 0 -30 q-9 -14 0 -28" fill="none" stroke="#8fd6b0" stroke-width="4" stroke-linecap="round"></path>';
+    s += '<path class="vapor-rise" d="M' + (px + 24) + ' 196 q8 -14 0 -26" fill="none" stroke="#8fd6b0" stroke-width="3.5" stroke-linecap="round"></path>';
+    if (showLabels) s += '<text x="' + (px + 34) + '" y="122" font-size="15" font-weight="700" fill="#8fd6b0">from leaves</text>';
+  }
+  /* precipitation */
+  if (rain) {
+    var rx = [165, 205, 245, 285, 325, 420, 460];
+    for (var r = 0; r < rx.length; r++) {
+      var cls = 'rain-fall' + (r % 3 === 0 ? '' : (r % 3 === 1 ? ' d2' : ' d3'));
+      if (rain === 'snow') {
+        s += '<circle class="' + cls + '" cx="' + rx[r] + '" cy="150" r="5" fill="#f4efe2" stroke="#86c9e8" stroke-width="1.5"></circle>';
+      } else {
+        s += '<line class="' + cls + '" x1="' + rx[r] + '" y1="140" x2="' + (rx[r] - 7) + '" y2="162" stroke="#86c9e8" stroke-width="4" stroke-linecap="round"></line>';
+      }
+    }
+    if (showLabels) s += '<text x="470" y="175" font-size="15" font-weight="700" fill="#86c9e8">' + (rain === 'snow' ? 'snow ↓' : 'rain ↓') + '</text>';
+  }
+  /* collection: water flowing downhill / into the ground */
+  if (collect) {
+    s += '<path class="flowdash" d="M430 270 Q390 292 345 308" fill="none" stroke="#86c9e8" stroke-width="5" stroke-linecap="round"></path>';
+    s += '<polygon points="338,304 356,302 350,318" fill="#86c9e8"></polygon>';
+    s += '<path class="flowdash" d="M500 300 q-4 18 4 30" fill="none" stroke="#86c9e8" stroke-width="4" stroke-linecap="round"></path>';
+    if (showLabels) s += '<text x="445" y="262" font-size="15" font-weight="700" fill="#86c9e8">flows downhill ↓</text>';
+  }
+  return '<svg viewBox="0 0 640 360" role="img" aria-label="Landscape with sun, lake, plant and cloud showing water moving">' + s + '</svg>';
+}
+function cycleSVG() {
+  var s = '';
+  s += '<circle cx="320" cy="182" r="118" fill="none" stroke="#f0b45a" stroke-width="4" stroke-dasharray="12 9" class="flowdash"></circle>';
+  /* arrowheads on the circle (clockwise) */
+  var heads = [[438, 182, 'down'], [320, 300, 'left'], [202, 182, 'up'], [320, 64, 'right']];
+  var polys = [
+    '438,182 426,168 450,168', '320,300 334,288 334,312',
+    '202,182 214,196 190,196', '320,64 306,76 330,76'
+  ];
+  for (var h = 0; h < heads.length; h++) s += '<polygon points="' + polys[h] + '" fill="#f0b45a"></polygon>';
+  /* centre drop + sun */
+  s += '<path d="M320 128 C320 128 292 162 292 188 a28 28 0 0 0 56 0 C348 162 320 128 320 128z" fill="#86c9e8" stroke="#f4efe2" stroke-width="2"></path>';
+  s += '<text x="320" y="198" text-anchor="middle" font-size="16" font-weight="800" fill="#1e2e29">H₂O</text>';
+  s += '<circle cx="492" cy="58" r="20" fill="#f0b45a" stroke="#f4efe2" stroke-width="2"></circle>';
+  s += '<text x="492" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#f0b45a">Sun</text>';
+  /* stage nodes */
+  var nodes = [
+    [148, 182, '#f0b45a', 'Evaporation', 'liquid → vapour'],
+    [320, 52, '#86c9e8', 'Condensation', 'vapour → droplets'],
+    [492, 182, '#8fd6b0', 'Precipitation', 'rain / snow falls'],
+    [320, 312, '#f4a48c', 'Collection', 'lakes, rivers, ground']
+  ];
+  for (var n = 0; n < nodes.length; n++) {
+    var nd = nodes[n];
+    s += '<rect x="' + (nd[0] - 86) + '" y="' + (nd[1] - 30) + '" width="172" height="60" rx="16" fill="#263a33" stroke="' + nd[2] + '" stroke-width="3"></rect>';
+    s += '<text x="' + nd[0] + '" y="' + (nd[1] - 4) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + nd[2] + '">' + nd[3] + '</text>';
+    s += '<text x="' + nd[0] + '" y="' + (nd[1] + 19) + '" text-anchor="middle" font-size="13" fill="#b9c6bc">' + nd[4] + '</text>';
+  }
+  return '<svg viewBox="0 0 640 364" role="img" aria-label="Circular water cycle diagram: evaporation, condensation, precipitation, collection, then round again">' + s + '</svg>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 1, reasons: [
+    'Condensation is the opposite change — vapour cooling back into liquid droplets, like dew on grass. A puddle drying up in the sun is water leaving as invisible vapour.',
+    'Yes! Evaporation. The Sun warms the puddle, its liquid water becomes invisible vapour, and the vapour rises into the air. That is why the puddle shrinks on a sunny, windy day.',
+    'Precipitation is water falling from clouds as rain or snow. Nothing is falling here — the puddle water is rising up and away as vapour, which is evaporation.' ] },
+  qc2: { correct: 0, reasons: [
+    'Yes! Condensation. High up, the air is cold, so invisible vapour cools and changes back into tiny liquid droplets around dust. Billions of droplets together make a cloud.',
+    'Evaporation is liquid water turning into vapour and rising — the first step, not cloud-making. Clouds form when that vapour later cools and turns back into droplets: condensation.',
+    'Precipitation happens after a cloud forms, when droplets grow heavy and fall as rain or snow. The step that makes the cloud itself is condensation.' ] },
+  p1: { correct: 2, reasons: [
+    'Condensation turns vapour back into liquid droplets when it cools — for example, droplets forming on a cold drink. A warming puddle does the reverse: evaporation.',
+    'Collection is water gathering in lakes, rivers and the ground after it falls. The puddle is not collecting water; it is losing it, as vapour, into the air.',
+    'Yes! Evaporation. Sun heat gives the liquid water energy to escape as invisible vapour and rise. The same water has not vanished — it is now in the air.' ] },
+  p2: { correct: 0, reasons: [
+    'Yes! Precipitation. When cloud droplets grow too heavy they fall — as rain, snow, sleet or hail, depending on the temperature. Falling water from a cloud is precipitation.',
+    'Collection is what happens next, when fallen water gathers in lakes, rivers, soil and groundwater. Rain during its fall is precipitation, not collection yet.',
+    'Condensation made the cloud droplets in the first place. Once those droplets are heavy enough to fall to Earth, that falling water is called precipitation.' ] },
+  p3: { correct: 1, reasons: [
+    'That order runs the cycle backwards. Rain cannot fall before a cloud forms, and a cloud cannot form before vapour rises. Start at the lake: evaporation comes first.',
+    'Yes! Evaporation (liquid to vapour) → condensation (vapour cools to cloud droplets) → precipitation (water falls) → collection (water gathers and flows back to lakes and oceans). Then it repeats.',
+    'Collection and boiling are swapped in here. Water is collected after it falls, and boiling is just very fast evaporation — the cycle itself starts with evaporation from surfaces heated by the Sun.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'Where does rain come from?', kicker: 'EC-6 Science · Chapter 8 · TEKS 5.8B', dur: 9000,
+    en: 'The water cycle, Grade five, TEKS five point eight B. Look at a lake under the Sun. Where does the water in a rain cloud come from, and where does rain go when it falls? Today we follow one drop of water on its journey — and it never ends.',
+    zh: '水循环，五年级，TEKS 5.8B。看看阳光下的湖水：雨云里的水从哪来？雨落下后去了哪？今天我们跟随一滴水旅行——这趟旅行没有终点。',
+    html:
+      st(0.05, '<div class="diagwrap">' + landscapeSVG({ sun: 1, labels: true }) + '</div>', 'scene') +
+      st(0.4, '<p class="note">The <span class="amber">same water</span> travels from lakes and oceans <b>up into the sky</b>, falls as rain, and <b>flows back down</b> again.</p>', 'scene') +
+      st(0.72, '<div class="vocab"><span class="v"><b>Evaporation</b></span><span class="v"><b>Condensation</b></span><span class="v"><b>Precipitation</b></span><span class="v"><b>Collection</b></span></div>', 'scene')
+  },
+  { id: 'evaporation', title: 'Evaporation: water rises', kicker: 'Step 1 · Liquid becomes vapour', dur: 10500,
+    en: 'First, evaporation. The Sun heats water in oceans, lakes and puddles. Some of the liquid water gains energy and escapes into the air as invisible vapour. Wind helps carry it away. The water has not disappeared — it has changed into a gas.',
+    zh: '第一步，蒸发。太阳加热海洋、湖泊和水洼里的水。一部分液态水获得能量，变成看不见的水蒸气进入空气，被风带走。水没有消失——它变成了气体。',
+    html:
+      st(0.05, '<div class="diagwrap">' + landscapeSVG({ sun: 2, vapor: 1, labels: true }) + '</div>' +
+        '<div class="diaglabel">warm water at the surface escapes as <b>invisible vapour</b> and rises</div>', 'scene') +
+      st(0.45, '<p class="note">Liquid water <b>→</b> water vapour (a gas). The Sun supplies the <span class="amber">heat energy</span> for evaporation.</p>', 'scene') +
+      st(0.75, '<p class="note">A puddle is <b>not</b> vanishing — its water is rising into the air, drop by invisible drop.</p>', 'scene')
+  },
+  { id: 'transpiration', title: 'Plants breathe out water too', kicker: 'Step 1b · Transpiration', dur: 9500,
+    en: 'Plants do this too. Roots take in water from the soil, and tiny holes in the leaves release it as vapour. This is transpiration. Evaporation from lakes and transpiration from forests both add vapour to the air.',
+    zh: '植物也会这样。根从土壤吸收水分，叶子上无数小孔把水以水蒸气的形式释放出去，这叫蒸腾。湖泊的蒸发加上森林的蒸腾，共同向空气补充水蒸气。',
+    html:
+      st(0.05, '<div class="diagwrap">' + landscapeSVG({ sun: 2, vapor: 2, labels: true }) + '</div>' +
+        '<div class="diaglabel">roots drink soil water; leaves release vapour — <b>transpiration</b></div>', 'scene') +
+      st(0.5, '<p class="note">Evaporation: water escapes from <b>lakes, oceans and puddles</b>. Transpiration: water escapes from <span class="mint">plant leaves</span>. Both put vapour into the air.</p>', 'scene')
+  },
+  { id: 'condensation', title: 'Condensation: clouds are born', kicker: 'Step 2 · Vapour becomes droplets', dur: 10500,
+    en: 'Next, condensation. High above the ground the air is cold. The invisible vapour cools down and changes back into liquid — billions of tiny droplets, forming around specks of dust. A cloud is a crowd of those droplets floating in the sky.',
+    zh: '下一步，凝结。高空空气寒冷，看不见的水蒸气冷却后变回液态——数十亿个小水滴凝结在微尘周围。云，就是天空中漂浮的一大群小水滴。',
+    html:
+      st(0.05, '<div class="diagwrap">' + landscapeSVG({ sun: 1, vapor: 1, cloud: 1, labels: true }) + '</div>' +
+        '<div class="diaglabel">vapour rises, cools, and becomes tiny <b>liquid droplets</b> — a cloud</div>', 'scene') +
+      st(0.45, '<p class="note">Vapour <b>→</b> liquid droplets. Cooling is the trigger: cold air at height squeezes vapour back into water.</p>', 'scene') +
+      st(0.75, '<p class="note">Each droplet is far too tiny and light to fall far — so clouds <b>float</b> until the droplets grow bigger.</p>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn · Evaporation', dur: 8000, isQuiz: true,
+    en: 'Quick check one: on a sunny day, a puddle slowly dries up. What is mainly happening to its water?',
+    zh: '小测一：晴天里，水洼慢慢变干了。它的水主要发生了什么？',
+    html: st(0.05, quizHTML('qc1', 'A puddle dries up on a sunny day. Mainly, its water is… ' +
+      '<span class="quizmini">' + landscapeSVG({ sun: 2, vapor: 1 }) + '</span>',
+      ['Condensing into droplets', 'Evaporating as vapour', 'Falling as precipitation']), 'scene')
+  },
+  { id: 'precipitation', title: 'Precipitation: water falls', kicker: 'Step 3 · Droplets fall back down', dur: 10500,
+    en: 'Then precipitation. Droplets in a cloud stick together and grow heavier. Soon they are too heavy to float, and they fall. Warm air gives rain. Freezing air gives snow, sleet or hail. Whatever falls from a cloud is precipitation.',
+    zh: '然后是降水。云中的水滴相互粘连、变得更重，最后重得飘不住，就落下来。暖空气中是雨；严寒中是雪、雨夹雪或冰雹。凡是云里掉下来的水，都叫降水。',
+    html:
+      st(0.05, '<div class="diagwrap">' + landscapeSVG({ sun: 1, cloud: 2, rain: 'rain', labels: true }) + '</div>' +
+        '<div class="diaglabel">droplets grow heavy and <b>fall</b> — rain, snow, sleet or hail</div>', 'scene') +
+      st(0.45, '<p class="note">The <b>temperature</b> decides the form: warm → <span class="blue">rain</span>, freezing → <span class="blue">snow</span>, sleet or hail.</p>', 'scene') +
+      st(0.75, '<p class="note">Precipitation is the <b>only</b> step that brings water from the sky back down to Earth.</p>', 'scene')
+  },
+  { id: 'collection', title: 'Collection: water gathers', kicker: 'Step 4 · Water collects and flows', dur: 10000,
+    en: 'Finally, collection. Fallen water gathers in lakes, rivers and oceans. Some soaks into soil and becomes groundwater, stored underground. Gravity pulls it downhill — and soon the Sun will start evaporating it all over again.',
+    zh: '最后是收集。落下的水汇聚到湖泊、河流和海洋里，一些渗入土层成为地下水，储存在地下。重力让水往低处流——很快，太阳又会把它蒸发掉。',
+    html:
+      st(0.05, '<div class="diagwrap">' + landscapeSVG({ sun: 1, cloud: 1, collect: true, labels: true }) + '</div>' +
+        '<div class="diaglabel">water <b>gathers</b> in lakes and oceans, soaks into soil, and flows downhill</div>', 'scene') +
+      st(0.5, '<p class="note">Collection points: <b>oceans, lakes, rivers</b> — and hidden <span class="blue">groundwater</span> in soil and rock below.</p>', 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn · Condensation', dur: 8000, isQuiz: true,
+    en: 'Quick check two: how does a cloud form in the water cycle?',
+    zh: '小测二：水循环中，云是怎样形成的？',
+    html: st(0.05, quizHTML('qc2', 'How does a cloud form? ' +
+      '<span class="quizmini">' + landscapeSVG({ sun: 1, vapor: 1, cloud: 1 }) + '</span>',
+      ['Vapour cools into tiny droplets', 'Liquid water boils into steam', 'Rain droplets freeze in the sky']), 'scene')
+  },
+  { id: 'summary', title: 'Round and round it goes', kicker: 'Remember · The whole cycle', dur: 11000,
+    en: 'Remember the loop: evaporation lifts water as vapour, condensation makes it into cloud droplets, precipitation drops it back, and collection gathers it in lakes, oceans and the ground. The cycle has no beginning and no end — the same water is reused again and again.',
+    zh: '记住这个循环：蒸发把水变成水蒸气并抬升，凝结把水蒸气变成云滴，降水把水落回来，收集把水汇聚到湖、海和地下。循环没有开头也没有结尾——同一批水被反复使用。',
+    html:
+      st(0.05, '<div class="diagwrap">' + cycleSVG() + '</div>', 'scene') +
+      st(0.5, '<div class="steps3">' +
+        '<div class="stepcard"><span class="n">1</span><p><b>Evaporation</b> — Sun heat turns liquid water into invisible vapour, rising from lakes and leaves.</p></div>' +
+        '<div class="stepcard c2"><span class="n">2</span><p><b>Condensation</b> — vapour cools high up and becomes tiny droplets: a cloud.</p></div>' +
+        '<div class="stepcard c3"><span class="n">3</span><p><b>Precipitation</b> — heavy droplets fall as rain, snow, sleet or hail.</p></div>' +
+        '<div class="stepcard c4"><span class="n">4</span><p><b>Collection</b> — water gathers in oceans, lakes, rivers and groundwater… then round again.</p></div></div>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 5.8B', dur: 14000, isPractice: true,
+    en: 'Chapter practice. Answer each question, then check your work with the reasons. You have finished the chapter. Great job!',
+    zh: '章节练习。每题先作答，再查看理由。完成啦，辛苦了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · The Sun warms a puddle and its water rises as invisible vapour. This is… ' +
+        '<span class="quizmini">' + landscapeSVG({ sun: 2, vapor: 1 }) + '</span>',
+        ['Condensation', 'Collection', 'Evaporation']), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · Droplets in a cloud grow heavy and fall to Earth as rain. This falling water is… ' +
+        '<span class="quizmini">' + landscapeSVG({ sun: 1, cloud: 2, rain: 'rain' }) + '</span>',
+        ['Precipitation', 'Collection', 'Condensation']), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · Which order follows the water cycle correctly?',
+        ['Collection → precipitation → condensation → evaporation',
+         'Evaporation → condensation → precipitation → collection',
+         'Collection → boiling → condensation → evaporation']), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player (same as template/ch01 player pattern) ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — evaporation up, condensation to cloud, precipitation down, collection gathered. The cycle never stops!' : 'Review the four steps, then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var overall = ((idx + Math.min(1, elapsed / BEATS[idx].dur)) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>
