@@ -1,0 +1,10 @@
+Factors and multiples, Grade four, TEKS four point four D. Twelve counters can be shared into groups that fit perfectly, with none left over. Today we find which numbers divide exactly, and which numbers we land on when we skip count.
+A factor is a whole number that divides another number exactly. Try to share twelve counters into groups of five. Two groups use ten, and two counters are left over, so five is not a factor of twelve. But groups of three make four equal rows, so three and four are factors of twelve.
+Now find every factor of twelve. Test one times twelve, two times six, then three times four. After that the pairs repeat in reverse order, so we stop. The factors of twelve are one, two, three, four, six, and twelve: six factors, in three pairs.
+Multiples come from skip counting. Start at zero and jump by threes: three, six, nine, twelve, fifteen, eighteen. Landing numbers are multiples of three, and we can keep jumping forever, so three has endless multiples.
+Watch the direction. Four is a factor of twelve, because twelve divided by four is exactly three. But twelve is a multiple of four, because four times three is twelve. Factors divide a number. Multiples are made by multiplying. A number has only a few factors, but endless multiples.
+Some numbers have exactly two factors, like seven: one and seven. Numbers like that, greater than one, are prime. Twelve has six factors, so it is composite. And one is special: it has only one factor, so it is neither prime nor composite.
+Quick check one: which number is a factor of eighteen?
+Quick check two: which number is a multiple of seven?
+Remember: factors divide exactly, so test with division and list pairs until they meet. Multiples come from skip counting and multiplying, and they never end. Every number is both a factor and a multiple of itself.
+Chapter practice. Answer each question, then check your work with the reasons. You have finished the chapter. Great job!

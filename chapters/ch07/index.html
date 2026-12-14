@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factors and Multiples — EC-6 Math Chapter 7</title>
+<meta name="description" content="Grade 4 math (TEKS 4.4D): factors divide a number exactly with nothing left over; multiples come from skip counting and go on forever.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='40' font-weight='bold' fill='%23f0b45a'%3E12%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+
+/* ---- board / stage ---- */
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.35rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:680px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}.mint{color:var(--mint);font-weight:700}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.35}
+.math.big{font-size:clamp(1.9rem,5vw,3rem)}
+.math .op{color:var(--task);padding:0 .12em}
+.math .decimal{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.arrow{font-size:1.6rem;color:var(--task);font-weight:700}
+
+/* counter / number-line SVG diagrams */
+.diagwrap{width:min(620px,94%);margin:0 auto}
+.diagwrap svg{width:100%;height:auto;display:block}
+.mini{display:inline-block;width:min(300px,80vw);vertical-align:middle}
+.mini svg{width:100%;height:auto;display:block}
+.quizmini{display:inline-block;width:min(220px,56vw);vertical-align:middle;margin:6px 0 2px}
+.quizmini svg{width:100%;height:auto;display:block}
+.diaglabel{font-size:.88rem;color:var(--dim);text-align:center;margin-top:-6px}
+.diaglabel b{color:var(--chalk)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--dim)}
+.legend .sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.barlabel{font-size:.85rem;color:var(--dim);margin-top:4px;text-align:center}
+.grp{display:inline-block;border:3px solid var(--task);border-radius:14px;padding:2px 12px 4px;margin:0 2px;background:rgba(240,180,90,.10)}
+.grp.blue{border-color:var(--blue);background:rgba(134,201,232,.10)}
+.grp.coral{border-color:var(--coral);background:rgba(244,164,140,.10)}
+.grp.mint{border-color:var(--mint);background:rgba(143,214,176,.10)}
+.card{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px}
+.card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--task);margin-bottom:6px}
+.card p{margin:4px 0 0;color:var(--dim);line-height:1.45}
+.card p b{color:var(--chalk)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.fcard{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px;text-align:center}
+.fcard.factor{border-top:6px solid var(--task)}
+.fcard.multiple{border-top:6px solid var(--blue)}
+.fcard .fname{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.fcard.factor .fname{color:var(--task)} .fcard.multiple .fname{color:var(--blue)}
+.fcard p{margin:4px 0 0;color:var(--dim);line-height:1.45;font-size:.94rem}
+.paircard{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px;text-align:center;min-width:150px}
+.paircard .math{font-size:clamp(1.4rem,3.4vw,1.9rem)}
+.paircard p{margin:6px 0 0;color:var(--dim);line-height:1.45;font-size:.9rem}
+.paircard p b{color:var(--chalk)}
+.unit{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:6px}
+.unitlin{background:rgba(240,180,90,.22);color:var(--task);border:1.5px solid var(--task)}
+.unitsq{background:rgba(134,201,232,.18);color:var(--blue);border:1.5px solid var(--blue)}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 230px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard.c2 .n{background:var(--blue)} .stepcard.c3 .n{background:var(--mint)}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+
+/* staged reveals */
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.step{transition:none}}
+
+/* ---- quizzes ---- */
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-family:Georgia,serif;font-size:1.15rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 18px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+
+/* ---- subtitles ---- */
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+
+/* ---- player controls ---- */
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Math <span class="chn">· Chapter 7</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>Factors and Multiples</h1>
+  <p class="submeta">Grade 4 Math · <span class="teks">TEKS 4.4D</span> · Factors divide exactly; multiples come from skip counting.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard math helpers) ---------- */
+function dec(str, cls) {
+  return '<span class="decimal ' + (cls || '') + '">' + str + '</span>';
+}
+function op(sym) { return '<span class="op">' + sym + '</span>'; }
+function grp(inner, cls) {
+  return '<span class="grp ' + (cls || '') + '">' + inner + '</span>';
+}
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+/*
+ * A counter array: rows x cols dots. fill is the dot colour; each dot is
+ * numbered only when `numbered` is true. label describes the array for
+ * screen readers.
+ */
+function countersSVG(rows, cols, fill, numbered, label) {
+  var u = 52, ox = 34, oy = 38, padR = 34, padB = 38;
+  var w = cols * u, h = rows * u, W = ox + w + padR, H = oy + h + padB;
+  var s = '', n = 1;
+  for (var r = 0; r < rows; r++) {
+    for (var c = 0; c < cols; c++) {
+      var cx = ox + c * u + u / 2, cy = oy + r * u + u / 2;
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="19" fill="' + fill + '" fill-opacity=".82" stroke="#f4efe2" stroke-width="2"></circle>';
+      if (numbered) {
+        s += '<text x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2e29">' + n + '</text>';
+      }
+      n++;
+    }
+  }
+  s += '<rect x="' + (ox - 12) + '" y="' + (oy - 12) + '" width="' + (w + 24) + '" height="' + (h + 24) + '" fill="none" stroke="rgba(185,198,188,.55)" stroke-width="2"></rect>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">' + s + '</svg>';
+}
+function countersDiagram(rows, cols, fill, numbered, caption) {
+  return '<div class="diagwrap">' +
+    countersSVG(rows, cols, fill, numbered, rows + ' rows of ' + cols + ' counters, ' + (rows * cols) + ' counters in all') +
+    '</div>' + (caption ? '<div class="diaglabel">' + caption + '</div>' : '');
+}
+function miniCounters(rows, cols, fill) {
+  return '<span class="mini">' +
+    countersSVG(rows, cols, fill, false, rows + ' rows of ' + cols + ' counters') + '</span>';
+}
+/* Two groups of groupSize with `left` counters left over, in coral. */
+function leftoverSVG(groupSize, groups, left) {
+  var u = 46, ox = 30, oy = 70, gap = 44, groupW = groupSize * u;
+  var lx = ox + groups * groupW + (groups - 1) * gap + gap * 1.5;
+  var W = lx + left * u + 30, H = 230;
+  var s = '';
+  for (var g = 0; g < groups; g++) {
+    var gx = ox + g * (groupW + gap);
+    s += '<rect x="' + (gx - 10) + '" y="' + (oy - 10) + '" width="' + (groupSize * u + 20) + '" height="' + (u + 20) + '" fill="none" stroke="#f0b45a" stroke-width="3"></rect>';
+    s += '<text x="' + (gx + groupSize * u / 2) + '" y="' + (oy - 22) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#f0b45a">group of ' + groupSize + '</text>';
+    for (var c = 0; c < groupSize; c++) {
+      s += '<circle cx="' + (gx + c * u + u / 2) + '" cy="' + (oy + u / 2) + '" r="17" fill="#f0b45a" fill-opacity=".85" stroke="#f4efe2" stroke-width="2"></circle>';
+    }
+  }
+  s += '<text x="' + (lx + left * u / 2) + '" y="' + (oy - 22) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#f28b82">left over</text>';
+  for (var l = 0; l < left; l++) {
+    var cx = lx + l * u + u / 2, cy = oy + u / 2;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="none" stroke="#f28b82" stroke-width="3"></circle>';
+    s += '<line x1="' + (cx - 9) + '" y1="' + (cy - 9) + '" x2="' + (cx + 9) + '" y2="' + (cy + 9) + '" stroke="#f28b82" stroke-width="3"></line>';
+    s += '<line x1="' + (cx + 9) + '" y1="' + (cy - 9) + '" x2="' + (cx - 9) + '" y2="' + (cy + 9) + '" stroke="#f28b82" stroke-width="3"></line>';
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + groups + ' groups of ' + groupSize + ' counters with ' + left + ' counters left over">' + s + '</svg>';
+}
+/*
+ * A number line 0..step*count with amber jump arcs between consecutive
+ * multiples of step. The landing numbers (multiples) are labelled bold.
+ */
+function numberLineSVG(step, count) {
+  var max = step * count;
+  var ox = 44, oy = 118, span = 560, H = 170;
+  var W = ox + span + 44;
+  function X(n) { return ox + (n / max) * span; }
+  var s = '';
+  s += '<line x1="' + ox + '" y1="' + oy + '" x2="' + (ox + span + 18) + '" y2="' + oy + '" stroke="#f4efe2" stroke-width="3"></line>';
+  s += '<polygon points="' + (ox + span + 18) + ',' + oy + ' ' + (ox + span + 2) + ',' + (oy - 7) + ' ' + (ox + span + 2) + ',' + (oy + 7) + '" fill="#f4efe2"></polygon>';
+  for (var i = 0; i <= count; i++) {
+    var n = step * i;
+    if (i > 0) {
+      var x1 = X(n - step), x2 = X(n), mid = (x1 + x2) / 2;
+      s += '<path d="M ' + x1 + ' ' + (oy - 14) + ' Q ' + mid + ' ' + (oy - 78) + ' ' + x2 + ' ' + (oy - 14) + '" fill="none" stroke="#86c9e8" stroke-width="3"></path>';
+      s += '<polygon points="' + x2 + ',' + (oy - 14) + ' ' + (x2 - 12) + ',' + (oy - 22) + ' ' + (x2 - 4) + ',' + (oy - 6) + '" fill="#86c9e8"></polygon>';
+      s += '<text x="' + mid + '" y="' + (oy - 52) + '" text-anchor="middle" font-size="20" font-weight="700" fill="#86c9e8">+' + step + '</text>';
+    }
+    s += '<line x1="' + X(n) + '" y1="' + (oy - 8) + '" x2="' + X(n) + '" y2="' + (oy + 8) + '" stroke="#f4efe2" stroke-width="3"></line>';
+    s += '<circle cx="' + X(n) + '" cy="' + oy + '" r="6" fill="' + (i === 0 ? '#f4efe2' : '#f0b45a') + '"></circle>';
+    s += '<text x="' + X(n) + '" y="' + (oy + 38) + '" text-anchor="middle" font-size="22" font-weight="700" fill="' + (i === 0 ? '#b9c6bc' : '#f0b45a') + '">' + n + '</text>';
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Number line with jumps of ' + step + ' landing on the multiples of ' + step + '">' + s + '</svg>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 1, reasons: [
+    '5 is not a factor of 18: 18 divided by 5 leaves 3 left over, and 5 times 3 is only 15. A factor must divide exactly, with nothing left.',
+    'Yes! 9 is a factor of 18, because 9 times 2 equals 18 — or 18 divided by 9 equals exactly 2, with nothing left over.',
+    '8 is not a factor of 18: 8 times 2 is only 16, and 8 times 3 is already 24. There is no whole number that times 8 gives 18.' ] },
+  qc2: { correct: 0, reasons: [
+    'Yes! Skip count by sevens: 7, 14, 21. Twenty-one is where the jumps land, so 21 is a multiple of 7 because 7 times 3 equals 21.',
+    '26 is not a multiple of 7: the jumps land on 7, 14, 21, 28. Twenty-six falls between 21 and 28, and 7 times 3 is 21, 7 times 4 is 28.',
+    '33 is not a multiple of 7 either: 7 times 4 is 28 and 7 times 5 is 35, so 33 is skipped over when we count by sevens.' ] },
+  p1: { correct: 1, reasons: [
+    '9 is not a factor of 24: 9 times 2 is 18 and 9 times 3 is 27, so 24 divided by 9 leaves a remainder. A factor must fit exactly.',
+    'Yes! 8 is a factor of 24, because 8 times 3 equals 24 — eight counters make three equal rows of 8 with nothing left over.',
+    '5 is not a factor of 24: groups of 5 use 20 counters and leave 4 left over. Factors divide the number exactly.' ] },
+  p2: { correct: 0, reasons: [
+    'Yes! Count by sixes: 6, 12, 18, 24, 30, 36, 42. Forty-two is a landing number, and 6 times 7 equals 42, so 42 is a multiple of 6.',
+    '38 is not a multiple of 6: the jumps land on 36 and then 42, skipping right past 38. Six times 6 is 36 and six times 7 is 42.',
+    '44 is not a multiple of 6 either: 6 times 7 is 42 and 6 times 8 is 48, so 44 never gets landed on when counting by sixes.' ] },
+  p3: { correct: 2, reasons: [
+    '5 times 6 is 30, not 36. Check by division instead: 36 divided by 6 equals exactly 6, so the missing factor is 6.',
+    '7 times 6 is 42, which is too big. The missing factor must make 6 times it land exactly on 36 — and 6 times 6 does.',
+    'Yes! 6 times 6 equals 36, so 6 is the missing factor. That makes 6 both a factor of 36 and a multiple of 6 — 36 divided by 6 is exactly 6.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'Groups that fit perfectly?', kicker: 'EC-6 Math · Chapter 7 · TEKS 4.4D', dur: 8000,
+    en: 'Factors and multiples, Grade four, TEKS four point four D. Twelve counters can be shared into groups that fit perfectly, with none left over. Today we find which numbers divide exactly, and which numbers we land on when we skip count.',
+    zh: '因数与倍数，四年级，TEKS 4.4D。12 个计数片可以分成整齐的组，一点都不剩。今天我们找哪些数能整除，跳数时又会停在哪些数上。',
+    html:
+      st(0.05, countersDiagram(3, 4, '#f0b45a', true, '<b>12 counters</b> in 3 rows of 4 — nothing left over'), 'scene') +
+      st(0.4, '<p class="note">Three rows of four counters uses every counter: <b>3 × 4 = 12</b>. The groups fit <span class="amber">perfectly</span> — this is the idea behind <b>factors</b>.</p>', 'scene') +
+      st(0.72, '<p class="note">Today we learn two linked ideas: <b>factors</b>, which divide exactly, and <b>multiples</b>, which we land on when we skip count.</p>', 'scene')
+  },
+  { id: 'factor-fit', title: 'A factor fits — nothing left over', kicker: 'Step 1 · What a factor is', dur: 10000,
+    en: 'A factor is a whole number that divides another number exactly. Try to share twelve counters into groups of five. Two groups use ten, and two counters are left over, so five is not a factor of twelve. But groups of three make four equal rows, so three and four are factors of twelve.',
+    zh: '因数是能把另一个数整除的整数。把 12 个计数片分成每组 5 个：两组用掉 10 个，还剩 2 个，所以 5 不是 12 的因数。但每组 3 个正好 4 行，所以 3 和 4 是 12 的因数。',
+    html:
+      st(0.05, '<div class="col"><div class="diagwrap">' + leftoverSVG(5, 2, 2) + '</div>' +
+        '<div class="barlabel"><span class="coral"><b>✕ 5 is not a factor of 12</b></span> — 2 counters are stranded</div></div>', 'scene') +
+      st(0.45, '<div class="row"><div class="col">' + miniCounters(4, 3, '#f0b45a') + '<div class="barlabel">groups of <b>3</b> → 4 equal rows ✓</div></div>' +
+        '<div class="col">' + miniCounters(3, 4, '#86c9e8') + '<div class="barlabel">groups of <b>4</b> → 3 equal rows ✓</div></div></div>', 'scene') +
+      st(0.75, '<div class="math">12 ÷ 3 = <span class="amber">4</span> <span class="op">·</span> 12 ÷ 4 = <span class="mint">3</span></div>' +
+        '<p class="note">Whole-number answer, <b>nothing left over</b> — that is the test. 3 and 4 are <b>factors</b> of 12.</p>', 'scene')
+  },
+  { id: 'factor-pairs', title: 'Find every factor — pair by pair', kicker: 'Step 1b · Factor pairs of 12', dur: 10000,
+    en: 'Now find every factor of twelve. Test one times twelve, two times six, then three times four. After that the pairs repeat in reverse order, so we stop. The factors of twelve are one, two, three, four, six, and twelve: six factors, in three pairs.',
+    zh: '现在找出 12 的所有因数：1 × 12、2 × 6、3 × 4。再往后配对就开始重复了，所以停在这里。12 的因数是 1、2、3、4、6、12，一共六个，组成三对。',
+    html:
+      st(0.05, '<div class="cards">' +
+        '<div class="paircard"><div class="math">1 × 12 = 12</div><p>1 and 12 are factors</p></div>' +
+        '<div class="paircard"><div class="math">2 × 6 = 12</div><p>2 and 6 are factors</p></div>' +
+        '<div class="paircard"><div class="math">3 × 4 = 12</div><p>3 and 4 are factors</p></div></div>', 'scene') +
+      st(0.45, '<div class="math">Factors of 12: <span class="amber">1, 2, 3, 4, 6, 12</span></div>', 'scene') +
+      st(0.75, '<p class="note">Always start with <b>1 × the number</b>. Pairs meet in the middle — 3 × 4 — and then just repeat backwards, so stop there and you have them <b>all</b>.</p>', 'scene')
+  },
+  { id: 'multiple-jumps', title: 'Multiples: skip-count landings', kicker: 'Step 2 · What a multiple is', dur: 9500,
+    en: 'Multiples come from skip counting. Start at zero and jump by threes: three, six, nine, twelve, fifteen, eighteen. Landing numbers are multiples of three, and we can keep jumping forever, so three has endless multiples.',
+    zh: '倍数来自跳着数。从 0 出发，每次跳 3：3、6、9、12、15、18。停下来的数都是 3 的倍数，而且可以一直跳下去——3 的倍数无穷无尽。',
+    html:
+      st(0.05, '<div class="diagwrap">' + numberLineSVG(3, 6) + '</div>' +
+        '<div class="diaglabel">each blue arc is one jump of <b>+3</b>; the amber numbers are where we land</div>', 'scene') +
+      st(0.45, '<div class="math">0, <span class="amber">3, 6, 9, 12, 15, 18, …</span></div>', 'scene') +
+      st(0.75, '<p class="note">Every landing number is a <b>multiple of 3</b>: 3 × 1, 3 × 2, 3 × 3 … Keep jumping and the multiples <b>never run out</b>.</p>', 'scene')
+  },
+  { id: 'direction', title: 'Watch the direction', kicker: 'Step 2b · Factor vs. multiple', dur: 10000,
+    en: 'Watch the direction. Four is a factor of twelve, because twelve divided by four is exactly three. But twelve is a multiple of four, because four times three is twelve. Factors divide a number. Multiples are made by multiplying. A number has only a few factors, but endless multiples.',
+    zh: '注意方向：4 是 12 的因数，因为 12 ÷ 4 正好等于 3；但 12 是 4 的倍数，因为 4 × 3 = 12。因数是用来除的，倍数是乘出来的。一个数的因数只有几个，倍数却有无穷多个。',
+    html:
+      st(0.05, '<div class="row">' + miniCounters(3, 4, '#f0b45a') +
+        '<div class="math">12 ÷ 4 = 3<br>4 × 3 = 12</div></div>', 'scene') +
+      st(0.45, '<div class="cards">' +
+        '<div class="fcard factor"><div class="fname">Factor · divides</div><div class="math"><span class="amber">4</span> is a factor of 12</div><p>12 ÷ 4 = 3 exactly. Factors are few — 12 has only six.</p></div>' +
+        '<div class="fcard multiple"><div class="fname">Multiple · made by ×</div><div class="math">12 is a multiple of <span class="blue">4</span></div><p>4 × 3 = 12. Multiples are endless — 4, 8, 12, 16 …</p></div></div>', 'scene') +
+      st(0.78, '<p class="note">Same two numbers, <b>opposite jobs</b>. And 12 is both a factor <b>and</b> a multiple of itself: 12 ÷ 12 = 1 and 12 × 1 = 12.</p>', 'scene')
+  },
+  { id: 'special', title: 'Two factors? One factor?', kicker: 'Step 3 · Prime, composite, and 1', dur: 9500,
+    en: 'Some numbers have exactly two factors, like seven: one and seven. Numbers like that, greater than one, are prime. Twelve has six factors, so it is composite. And one is special: it has only one factor, so it is neither prime nor composite.',
+    zh: '有些数恰好有两个因数，比如 7：1 和 7。大于 1 的这类数叫质数。12 有六个因数，是合数。而 1 很特别：它只有一个因数，所以既不是质数也不是合数。',
+    html:
+      st(0.05, '<div class="cards">' +
+        '<div class="fcard factor"><div class="fname">7 · exactly 2 factors</div><div class="math">1, <span class="amber">7</span></div><p><b>Prime</b> — only 1 × 7 fits.</p></div>' +
+        '<div class="fcard multiple"><div class="fname">12 · six factors</div><div class="math">1, 2, 3, 4, 6, <span class="blue">12</span></div><p><b>Composite</b> — more than two ways to fit.</p></div>' +
+        '<div class="fcard"><div class="fname" style="color:var(--mint)">1 · only 1 factor</div><div class="math">1 × 1</div><p><b>Neither</b> prime nor composite.</p></div></div>', 'scene') +
+      st(0.5, '<p class="note">Count the factors, then name the number: <b>exactly 2 → prime</b> (and greater than 1), <b>more than 2 → composite</b>, and <b>1</b> stands alone.</p>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn · Factors', dur: 7500, isQuiz: true,
+    en: 'Quick check one: which number is a factor of eighteen?',
+    zh: '小测一：哪个数是 18 的因数？',
+    html: st(0.05, quizHTML('qc1', 'Which number is a factor of 18? ' + '<span class="quizmini">' + countersSVG(2, 9, '#f0b45a', false, '18 counters in 2 rows of 9') + '</span>', ['5', '9', '8']), 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn · Multiples', dur: 7500, isQuiz: true,
+    en: 'Quick check two: which number is a multiple of seven?',
+    zh: '小测二：哪个数是 7 的倍数？',
+    html: st(0.05, quizHTML('qc2', 'Which number is a multiple of 7? ' + '<span class="quizmini">' + numberLineSVG(7, 3) + '</span>', ['21', '26', '33']), 'scene')
+  },
+  { id: 'summary', title: 'Divide to find factors', kicker: 'Remember', dur: 9000,
+    en: 'Remember: factors divide exactly, so test with division and list pairs until they meet. Multiples come from skip counting and multiplying, and they never end. Every number is both a factor and a multiple of itself.',
+    zh: '记住：因数能整除，用除法测试并把因数配对列到中间；倍数来自跳数和乘法，永无止境。每个数都是它自己的因数，也是它自己的倍数。',
+    html:
+      st(0.05, '<div class="steps3">' +
+        '<div class="stepcard"><span class="n">1</span><p><b>Factors — divide.</b> Test each whole number: does it divide exactly, with nothing left? List pairs 1 × n, 2 × …, until the pairs meet.</p></div>' +
+        '<div class="stepcard c2"><span class="n">2</span><p><b>Multiples — multiply.</b> Skip count by the number: n × 1, n × 2, n × 3 … The landings never end.</p></div>' +
+        '<div class="stepcard c3"><span class="n">3</span><p><b>Check direction.</b> Small number divides the big one → factor. Big number is made by multiplying → multiple. Every number is both, of itself.</p></div></div>', 'scene') +
+      st(0.55, '<div class="math">12: factors <span class="amber">1, 2, 3, 4, 6, 12</span> <span class="op">·</span> multiples of 4: <span class="blue">4, 8, 12, 16, …</span></div>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 4.4D', dur: 14000, isPractice: true,
+    en: 'Chapter practice. Answer each question, then check your work with the reasons. You have finished the chapter. Great job!',
+    zh: '章节练习。每题先作答，再查看理由。完成啦，辛苦了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · Which number is a factor of 24? ' + '<span class="quizmini">' + countersSVG(4, 6, '#f0b45a', false, '24 counters') + '</span>', ['9', '8', '5']), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · Which number is a multiple of 6? ' + '<span class="quizmini" style="width:min(540px,96%)">' + numberLineSVG(6, 7) + '</span>', ['42', '38', '44']), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · Fill in the missing factor: 6 × ? = 36', ['5', '7', '6']), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player (same as template/ch01 player pattern) ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — factors divide, multiples land, and never the twain are confused!' : 'Review the factor test and skip counting, then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var b = BEATS[idx];
+  var p = Math.min(1, elapsed / b.dur);
+  var overall = ((idx + p) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>
