@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area and Perimeter of Rectangles — EC-6 Math Chapter 6</title>
+<meta name="description" content="Grade 4 math (TEKS 4.5D): perimeter is the distance around a rectangle, area is the space inside covered by unit squares.">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+
+/* ---- board / stage ---- */
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.35rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:680px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}.mint{color:var(--mint);font-weight:700}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.35}
+.math.big{font-size:clamp(1.9rem,5vw,3rem)}
+.math .op{color:var(--task);padding:0 .12em}
+.math .decimal{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.arrow{font-size:1.6rem;color:var(--task);font-weight:700}
+
+/* rectangle SVG diagrams */
+.rectwrap{width:min(620px,94%);margin:0 auto}
+.rectwrap svg{width:100%;height:auto;display:block}
+.mini{display:inline-block;width:min(280px,80vw);vertical-align:middle}
+.mini svg{width:100%;height:auto;display:block}
+.quizmini{display:inline-block;width:min(200px,52vw);vertical-align:middle;margin:6px 0 2px}
+.quizmini svg{width:100%;height:auto;display:block}
+.diaglabel{font-size:.88rem;color:var(--dim);text-align:center;margin-top:-6px}
+.diaglabel b{color:var(--chalk)}
+.grp{display:inline-block;border:3px solid var(--task);border-radius:14px;padding:2px 12px 4px;margin:0 2px;background:rgba(240,180,90,.10)}
+.grp.blue{border-color:var(--blue);background:rgba(134,201,232,.10)}
+.grp.coral{border-color:var(--coral);background:rgba(244,164,140,.10)}
+.grp.mint{border-color:var(--mint);background:rgba(143,214,176,.10)}
+.card{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px}
+.card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--task);margin-bottom:6px}
+.card p{margin:4px 0 0;color:var(--dim);line-height:1.45}
+.card p b{color:var(--chalk)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.fcard{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px;text-align:center}
+.fcard.perim{border-top:6px solid var(--task)}
+.fcard.area{border-top:6px solid var(--blue)}
+.fcard .fname{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.fcard.perim .fname{color:var(--task)} .fcard.area .fname{color:var(--blue)}
+.fcard p{margin:4px 0 0;color:var(--dim);line-height:1.45;font-size:.94rem}
+.unit{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:6px}
+.unitlin{background:rgba(240,180,90,.22);color:var(--task);border:1.5px solid var(--task)}
+.unitsq{background:rgba(134,201,232,.18);color:var(--blue);border:1.5px solid var(--blue)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--dim)}
+.legend .sw{display:inline-block;width:22px;height:10px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.flowwrap{width:min(640px,94%);margin:0 auto}
+.flowwrap svg{width:100%;height:auto;display:block}
+.barlabel{font-size:.85rem;color:var(--dim);margin-top:4px;text-align:center}
+
+/* staged reveals */
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.step{transition:none}}
+
+/* ---- quizzes ---- */
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-family:Georgia,serif;font-size:1.15rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 18px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 230px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard.c2 .n{background:var(--blue)} .stepcard.c3 .n{background:var(--mint)}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+
+/* ---- subtitles ---- */
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+
+/* ---- player controls ---- */
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Math <span class="chn">· Chapter 6</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>Area and Perimeter of Rectangles</h1>
+  <p class="submeta">Grade 4 Math · <span class="teks">TEKS 4.5D</span> · Perimeter goes around the edge; area covers the inside with unit squares.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard math helpers) ---------- */
+function dec(str, cls) {
+  return '<span class="decimal ' + (cls || '') + '">' + str + '</span>';
+}
+function op(sym) { return '<span class="op">' + sym + '</span>'; }
+function grp(inner, cls) {
+  return '<span class="grp ' + (cls || '') + '">' + inner + '</span>';
+}
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+/*
+ * A rectangle diagram. cols x rows unit squares.
+ * mode: 'perim' (amber dashed edge + corner dots), 'tiles' (grid),
+ *       'count' (grid + numbered tiles), 'rows' (top row highlighted),
+ *       'both' (tiles + amber edge), 'plain' (outline only).
+ * unit: label unit such as 'm', 'ft', 'in'. Top edge shows cols, side shows rows.
+ */
+function rectSVG(cols, rows, mode, unit) {
+  unit = unit || 'm';
+  var u = 44, ox = 74, oy = 62, padR = 74, padB = 62;
+  var w = cols * u, h = rows * u, W = ox + w + padR, H = oy + h + padB;
+  var s = '';
+  /* top dimension: length */
+  s += '<line x1="' + ox + '" y1="34" x2="' + (ox + w) + '" y2="34" stroke="#f0b45a" stroke-width="3"></line>';
+  s += '<line x1="' + ox + '" y1="26" x2="' + ox + '" y2="42" stroke="#f0b45a" stroke-width="3"></line>';
+  s += '<line x1="' + (ox + w) + '" y1="26" x2="' + (ox + w) + '" y2="42" stroke="#f0b45a" stroke-width="3"></line>';
+  s += '<text x="' + (ox + w / 2) + '" y="24" text-anchor="middle" font-size="24" font-weight="700" fill="#f0b45a">' + cols + ' ' + unit + '</text>';
+  /* left dimension: width */
+  var cy = oy + h / 2;
+  s += '<line x1="34" y1="' + oy + '" x2="34" y2="' + (oy + h) + '" stroke="#86c9e8" stroke-width="3"></line>';
+  s += '<line x1="26" y1="' + oy + '" x2="42" y2="' + oy + '" stroke="#86c9e8" stroke-width="3"></line>';
+  s += '<line x1="26" y1="' + (oy + h) + '" x2="42" y2="' + (oy + h) + '" stroke="#86c9e8" stroke-width="3"></line>';
+  s += '<text x="20" y="' + cy + '" text-anchor="middle" font-size="24" font-weight="700" fill="#86c9e8" transform="rotate(-90 20 ' + cy + ')">' + rows + ' ' + unit + '</text>';
+  /* unit tiles */
+  var numbered = (mode === 'count');
+  var gridded = (mode === 'tiles' || mode === 'count' || mode === 'rows' || mode === 'both');
+  if (gridded) {
+    var n = 1, r, c, fill;
+    for (r = 0; r < rows; r++) {
+      for (c = 0; c < cols; c++) {
+        if (mode === 'rows' && r === 0) fill = 'rgba(134,201,232,.45)';
+        else if (mode === 'count') fill = ((r + c) % 2 === 0) ? 'rgba(240,180,90,.30)' : 'rgba(143,214,176,.24)';
+        else if (mode === 'both') fill = 'rgba(134,201,232,.22)';
+        else fill = 'rgba(244,239,226,.06)';
+        s += '<rect x="' + (ox + c * u) + '" y="' + (oy + r * u) + '" width="' + u + '" height="' + u + '" fill="' + fill + '" stroke="rgba(185,198,188,.55)" stroke-width="1.5"></rect>';
+        if (numbered) {
+          s += '<text x="' + (ox + c * u + u / 2) + '" y="' + (oy + r * u + u / 2 + 6) + '" text-anchor="middle" font-size="16" fill="#f4efe2">' + n + '</text>';
+        }
+        n++;
+      }
+    }
+  } else {
+    s += '<rect x="' + ox + '" y="' + oy + '" width="' + w + '" height="' + h + '" fill="rgba(244,239,226,.05)"></rect>';
+  }
+  /* outline */
+  var isPerim = (mode === 'perim');
+  var stroke = isPerim ? '#f0b45a' : '#f4efe2';
+  var sw = (isPerim || mode === 'both') ? 6 : 3;
+  var dash = isPerim ? ' stroke-dasharray="12 7"' : '';
+  s += '<rect x="' + ox + '" y="' + oy + '" width="' + w + '" height="' + h + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash + '></rect>';
+  if (isPerim || mode === 'both') {
+    var corners = [[ox, oy], [ox + w, oy], [ox, oy + h], [ox + w, oy + h]];
+    for (var k = 0; k < corners.length; k++) {
+      s += '<circle cx="' + corners[k][0] + '" cy="' + corners[k][1] + '" r="7" fill="#f0b45a"></circle>';
+    }
+    /* one tick dot per unit along the top edge */
+    for (var t = 1; t < cols; t++) {
+      s += '<circle cx="' + (ox + t * u) + '" cy="' + oy + '" r="4" fill="#f0b45a"></circle>';
+      s += '<circle cx="' + (ox + t * u) + '" cy="' + (oy + h) + '" r="4" fill="#f0b45a"></circle>';
+    }
+    for (var t2 = 1; t2 < rows; t2++) {
+      s += '<circle cx="' + ox + '" cy="' + (oy + t2 * u) + '" r="4" fill="#f0b45a"></circle>';
+      s += '<circle cx="' + (ox + w) + '" cy="' + (oy + t2 * u) + '" r="4" fill="#f0b45a"></circle>';
+    }
+  }
+  var label = 'Rectangle ' + cols + ' by ' + rows + ' ' + unit + (isPerim ? ', dashed amber perimeter highlighted' :
+    (gridded ? ', tiled with unit squares' : ''));
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">' + s + '</svg>';
+}
+function rectDiagram(cols, rows, mode, unit, caption) {
+  return '<div class="rectwrap">' + rectSVG(cols, rows, mode, unit) + '</div>' +
+    (caption ? '<div class="diaglabel">' + caption + '</div>' : '');
+}
+function miniRect(cols, rows, mode, unit) {
+  return '<span class="mini">' + rectSVG(cols, rows, mode, unit) + '</span>';
+}
+function quizRect(cols, rows, mode, unit) {
+  return '<span class="quizmini">' + rectSVG(cols, rows, mode, unit) + '</span>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 1, reasons: [
+    '36 m comes from multiplying 9 × 4 — that is the area, covering the inside in square meters. Perimeter goes around the edge: add all four sides.',
+    'Yes! Add all four sides: 9 + 4 + 9 + 4 = 26 m. Or double: 2 × (9 + 4) = 2 × 13 = 26 m. Perimeter is measured in plain meters along the edge.',
+    '13 m is only one length plus one width — just the top and one side. Perimeter goes all the way around, so double that: 2 × 13 = 26 m.' ] },
+  qc2: { correct: 1, reasons: [
+    '20 square inches is the perimeter answer wearing the wrong unit: 2 × (7 + 3) = 20 inches around the edge. Area covers the inside, so multiply length by width.',
+    'Yes! Area = length × width = 7 × 3 = 21 square inches — 3 rows of 7 one-inch tiles covers the poster exactly.',
+    '10 only adds the length and width once. Area is not added, it is multiplied: 7 × 3 = 21 square inches.' ] },
+  p1: { correct: 0, reasons: [
+    'Yes! Perimeter adds around: 12 + 7 + 12 + 7 = 38 m, or 2 × (12 + 7) = 2 × 19 = 38 m of fencing, measured in plain meters.',
+    '84 square meters is the area — how much soil would cover the garden inside. Fencing goes around the edge, so add the sides instead.',
+    '19 m is only 12 + 7, one length and one width. The fence must go all the way around, so double it: 2 × 19 = 38 m.' ] },
+  p2: { correct: 2, reasons: [
+    '28 ft is the perimeter: 2 × (9 + 5) = 28 feet around the edge. Carpet tiles cover the inside, so we need the area, not the edge.',
+    '14 adds the length and width once: 9 + 5 = 14. Area is found by multiplying, length × width: 9 × 5 = 45 square feet.',
+    'Yes! Area = length × width = 9 × 5 = 45 square feet — 5 rows of 9 one-foot tiles, counted by multiplication instead of one by one.' ] },
+  p3: { correct: 0, reasons: [
+    'Yes! Area = length × width = 10 × 6 = 60 square inches. Paper covers the inside of the poster, and the unit is square inches.',
+    '32 inches is the perimeter: 2 × (10 + 6) = 32 inches around the border. The question asks for the area inside, so multiply instead of adding.',
+    '16 only adds 10 + 6. To cover the inside you multiply length by width: 10 × 6 = 60 square inches.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'Fence around — or cover inside?', kicker: 'EC-6 Math · Chapter 6 · TEKS 4.5D', dur: 8000,
+    en: 'Area and perimeter of rectangles, Grade four, TEKS four point five D. A garden needs two things: a fence around it, and soil to cover it. Today we measure both — the distance around, and the space inside.',
+    zh: '长方形的周长与面积，四年级，TEKS 4.5D。花园需要两样东西：四周的围栏和盖住里面的土壤。今天我们同时量出绕边框的长度和内部的面积。',
+    html:
+      st(0.05, '<div class="row">' +
+        '<div class="col">' + miniRect(6, 4, 'perim', 'ft') + '<div class="barlabel"><span class="amber">Fence</span> → around the edge</div></div>' +
+        '<div class="col">' + miniRect(6, 4, 'tiles', 'ft') + '<div class="barlabel"><span class="blue">Soil / tiles</span> → cover the inside</div></div></div>', 'scene') +
+      st(0.4, '<p class="note">Same rectangle, <b>two different jobs</b>. The fence measures the <span class="amber">distance around</span>. The soil fills the <span class="blue">space inside</span>.</p>', 'scene') +
+      st(0.7, '<p class="note">Today we learn both measures: <b>perimeter</b> around, and <b>area</b> inside — and how not to mix them up.</p>', 'scene')
+  },
+  { id: 'perim-walk', title: 'Perimeter: walk all the way around', kicker: 'Step 1 · Distance around', dur: 9000,
+    en: 'Perimeter is the distance around a shape. Walk around this yard, eight meters by five meters. You walk eight meters along the top, five down the side, eight along the bottom, and five back up. Perimeter means going all the way around.',
+    zh: '周长是绕图形一周的长度。沿着这块 8 米 × 5 米的院子走一圈：上边走 8 米，右边走 5 米，下边走 8 米，左边走 5 米，回到起点。',
+    html:
+      st(0.05, rectDiagram(8, 5, 'perim', 'm', 'the amber dashed edge is the path you walk'), 'scene') +
+      st(0.35, '<div class="math">' + dec('8') + op('+') + dec('5') + op('+') + dec('8') + op('+') + dec('5') + '<span class="op">=</span><span class="amber">26 m</span></div>', 'scene') +
+      st(0.65, '<p class="note">One dot for every meter you pass. Finish back at the start corner:<br><b>Perimeter = 8 + 5 + 8 + 5 = 26 meters</b> — a length along the edge, in plain meters.</p>', 'scene')
+  },
+  { id: 'perim-shortcut', title: 'Add four sides — or double', kicker: 'Step 1b · Opposite sides are equal', dur: 9000,
+    en: 'To find perimeter, add all four sides. In a rectangle opposite sides are equal, so we can double instead: two times length plus width. Two times eight plus five is two times thirteen, which is twenty-six meters.',
+    zh: '求周长就是把四条边相加。长方形的对边相等，所以可以翻倍算：2 × (长 + 宽) = 2 × (8 + 5) = 2 × 13 = 26 米。',
+    html:
+      st(0.05, '<div class="math">P = ' + dec('8') + op('+') + dec('5') + op('+') + dec('8') + op('+') + dec('5') + '<span class="op">=</span><span class="amber">26 m</span></div>' +
+        '<p class="note">Top and bottom are both <b>8 m</b>. Left and right are both <b>5 m</b> — opposite sides of a rectangle always match.</p>', 'scene') +
+      st(0.4, '<div class="math big">P = 2 × ' + grp(dec('8') + op('+') + dec('5')) + '<span class="op">=</span> 2 × ' + dec('13') + '<span class="op">=</span><span class="amber">26 m</span></div>', 'scene') +
+      st(0.7, '<p class="note">Shortcut: <b>P = 2 × (length + width)</b>. Add one length and one width, then double — that walks all four sides.</p>', 'scene')
+  },
+  { id: 'area-count', title: 'Area: cover the inside with tiles', kicker: 'Step 2 · Space inside', dur: 9000,
+    en: 'Area is the space inside a shape. Cover this rug, six feet by four feet, with one-foot tiles. Each tile covers one square foot. Count every tile: one, two, three... there are twenty-four tiles, so the area is twenty-four square feet.',
+    zh: '面积是图形内部的空间。用 1 英尺见方的瓷砖铺满这块 6 × 4 英尺的地毯，每块占 1 平方英尺。数一数：一、二、三……一共 24 块，所以面积是 24 平方英尺。',
+    html:
+      st(0.05, rectDiagram(6, 4, 'count', 'ft', 'each numbered tile is 1 square foot'), 'scene') +
+      st(0.4, '<div class="math">24 tiles = <span class="blue">24 square feet</span></div>', 'scene') +
+      st(0.7, '<p class="note">Tiles cover <b>every bit of the inside</b> — no gaps, no overlaps. Area counts how much space the rectangle covers.</p>', 'scene')
+  },
+  { id: 'area-rows', title: 'Count rows, then multiply', kicker: 'Step 2b · Rows become multiplication', dur: 9500,
+    en: 'Counting one by one is slow. Look at the rows instead. This rug has four rows, and each row has six tiles. Four groups of six is four times six, which is twenty-four. So area of a rectangle is length times width.',
+    zh: '一块一块数太慢了。改看行：一共有 4 行，每行 6 块瓷砖，4 组乘以 6 就是 4 × 6 = 24。所以长方形的面积 = 长 × 宽。',
+    html:
+      st(0.05, rectDiagram(6, 4, 'rows', 'ft', 'the top row is highlighted: 6 tiles in every row'), 'scene') +
+      st(0.35, '<div class="legend"><span><span class="sw" style="background:rgba(134,201,232,.65)"></span><b>one row = 6 tiles</b></span><span><b>4 rows</b> in all</span></div>', 'scene') +
+      st(0.6, '<div class="math">A = ' + dec('4') + op('×') + dec('6') + '<span class="op">=</span><span class="blue">24 ft²</span></div>' +
+        '<p class="note"><b>Area = length × width.</b> The rows are the fast way to count: rows × tiles-in-a-row, instead of counting to 24.</p>', 'scene')
+  },
+  { id: 'compare', title: 'Same rectangle, two answers', kicker: 'Step 3 · Two formulas, two units', dur: 10000,
+    en: 'Now compare the same six-by-four rug. Its perimeter is two times six plus four, which is twenty feet — a length, measured in feet. Its area is six times four, twenty-four square feet. Perimeter runs around the edge. Area covers the inside. Never mix their units.',
+    zh: '再比较同一块 6 × 4 英尺的地毯：周长 = 2 × (6 + 4) = 20 英尺，是沿边框的长度；面积 = 6 × 4 = 24 平方英尺，覆盖内部。周长绕边，面积填满，单位千万别混。',
+    html:
+      st(0.05, '<div class="row">' +
+        '<div class="col">' + miniRect(6, 4, 'perim', 'ft') + '<div class="barlabel">amber edge = <b>around</b></div></div>' +
+        '<div class="col">' + miniRect(6, 4, 'tiles', 'ft') + '<div class="barlabel">blue tiles = <b>inside</b></div></div></div>', 'scene') +
+      st(0.4, '<div class="cards">' +
+        '<div class="fcard perim"><div class="fname">Perimeter · around</div><div class="math">P = 2 × (6 + 4) = <span class="amber">20 ft</span></div><p>Distance along the edge.<span class="unit unitlin">feet · plain length</span></p></div>' +
+        '<div class="fcard area"><div class="fname">Area · inside</div><div class="math">A = 6 × 4 = <span class="blue">24 ft²</span></div><p>Space covered by tiles.<span class="unit unitsq">square feet</span></p></div></div>', 'scene') +
+      st(0.72, '<p class="note">20 and 24 are both “correct” — for <b>different questions</b>. Perimeter answers “how far around?” in feet. Area answers “how much inside?” in <b>square</b> feet.</p>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn · Perimeter', dur: 7500, isQuiz: true,
+    en: 'Quick check one: a rectangle is nine meters long and four meters wide. What is its perimeter?',
+    zh: '小测一：一个长方形长 9 米、宽 4 米，它的周长是多少？',
+    html: st(0.05, quizHTML('qc1', 'A rectangle is 9 m by 4 m. What is its perimeter? ' + quizRect(9, 4, 'plain', 'm'),
+      ['36 m', '26 m', '13 m']), 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn · Area', dur: 7500, isQuiz: true,
+    en: 'Quick check two: a poster is seven inches long and three inches wide. What is its area?',
+    zh: '小测二：一张海报长 7 英寸、宽 3 英寸，它的面积是多少？',
+    html: st(0.05, quizHTML('qc2', 'A poster is 7 in. by 3 in. What is its area? ' + quizRect(7, 3, 'tiles', 'in'),
+      ['20 in²', '21 in²', '10 in²']), 'scene')
+  },
+  { id: 'summary', title: 'Around vs. inside', kicker: 'Remember', dur: 8500,
+    en: 'Remember: perimeter is the distance around the edge, two times length plus width, measured in plain units. Area is the space inside, length times width, measured in square units.',
+    zh: '记住：周长是绕边框的距离，2 × (长 + 宽)，单位是普通单位；面积是内部空间，长 × 宽，单位是平方单位。',
+    html:
+      st(0.05, '<div class="steps3">' +
+        '<div class="stepcard"><span class="n">1</span><p><b>Perimeter — around.</b> Add all four sides, or P = 2 × (length + width). Units: feet, meters — plain length.</p></div>' +
+        '<div class="stepcard c2"><span class="n">2</span><p><b>Area — inside.</b> Cover with unit squares, or A = length × width. Units: square feet, square meters.</p></div>' +
+        '<div class="stepcard c3"><span class="n">3</span><p><b>Check the question.</b> “Around” or “fence” → perimeter. “Cover” or “inside” → area. Watch the unit: ft vs. ft².</p></div></div>', 'scene') +
+      st(0.5, '<div class="math">6 × 4 ft → P = <span class="amber">20 ft</span> &nbsp;·&nbsp; A = <span class="blue">24 ft²</span></div>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 4.5D', dur: 14000, isPractice: true,
+    en: 'Chapter practice. Find the perimeter or the area for each rectangle, then check your work with the reasons. You have finished the chapter. Great job!',
+    zh: '章节练习。求每个长方形的周长或面积，并查看每题的理由。完成啦，辛苦了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · Fencing for a 12 m by 7 m garden. How much fencing (perimeter)? ' + quizRect(12, 7, 'plain', 'm'),
+        ['38 m', '84 m²', '19 m']), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · Carpet tiles for a 9 ft by 5 ft rug. How many square feet (area)? ' + quizRect(9, 5, 'tiles', 'ft'),
+        ['28 ft', '14 ft²', '45 ft²']), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · A poster is 10 in. by 6 in. What is its area? ' + quizRect(10, 6, 'tiles', 'in'),
+        ['60 in²', '32 in', '16 in²']), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player (same as template/ch01 player pattern) ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — around and inside never get mixed up again!' : 'Review the two formulas, then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var b = BEATS[idx];
+  var p = Math.min(1, elapsed / b.dur);
+  var overall = ((idx + p) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>

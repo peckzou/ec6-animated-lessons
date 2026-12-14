@@ -1,0 +1,10 @@
+Area and perimeter of rectangles, Grade four, TEKS four point five D. A garden needs two things: a fence around it, and soil to cover it. Today we measure both — the distance around, and the space inside.
+Perimeter is the distance around a shape. Walk around this yard, eight meters by five meters. You walk eight meters along the top, five down the side, eight along the bottom, and five back up. Perimeter means going all the way around.
+To find perimeter, add all four sides. In a rectangle opposite sides are equal, so we can double instead: two times length plus width. Two times eight plus five is two times thirteen, which is twenty-six meters.
+Area is the space inside a shape. Cover this rug, six feet by four feet, with one-foot tiles. Each tile covers one square foot. Count every tile: one, two, three... there are twenty-four tiles, so the area is twenty-four square feet.
+Counting one by one is slow. Look at the rows instead. This rug has four rows, and each row has six tiles. Four groups of six is four times six, which is twenty-four. So area of a rectangle is length times width.
+Now compare the same six-by-four rug. Its perimeter is two times six plus four, which is twenty feet — a length, measured in feet. Its area is six times four, twenty-four square feet. Perimeter runs around the edge. Area covers the inside. Never mix their units.
+Quick check one: a rectangle is nine meters long and four meters wide. What is its perimeter?
+Quick check two: a poster is seven inches long and three inches wide. What is its area?
+Remember: perimeter is the distance around the edge, two times length plus width, measured in plain units. Area is the space inside, length times width, measured in square units.
+Chapter practice. Find the perimeter or the area for each rectangle, then check your work with the reasons. You have finished the chapter. Great job!
