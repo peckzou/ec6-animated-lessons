@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Rotation and Day and Night — EC-6 Science Chapter 10</title>
+<meta name="description" content="Grade 5 science (TEKS 5.8C): Earth spins on its axis about once every 24 hours, so the sunny half has day and the dark half has night.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%2386c9e8'/%3E%3Cpath d='M32 14a18 18 0 0 1 0 36z' fill='%231d2b27' opacity='.75'/%3E%3Ccircle cx='10' cy='14' r='7' fill='%23f0b45a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.35rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:680px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}.mint{color:var(--mint);font-weight:700}
+.diagwrap{width:min(620px,94%);margin:0 auto}
+.diagwrap svg{width:100%;height:auto;display:block}
+.mini{display:inline-block;width:min(300px,80vw);vertical-align:middle}
+.mini svg{width:100%;height:auto;display:block}
+.quizmini{display:inline-block;width:min(240px,60vw);vertical-align:middle;margin:6px 0 2px}
+.quizmini svg{width:100%;height:auto;display:block}
+.diaglabel{font-size:.88rem;color:var(--dim);text-align:center;margin-top:-6px}
+.diaglabel b{color:var(--chalk)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--dim)}
+.legend .sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.sw.day{background:#f0b45a}.sw.night{background:#263a66;border:1px solid #b9c6bc}
+.card{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px}
+.card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--task);margin-bottom:6px}
+.card p{margin:4px 0 0;color:var(--dim);line-height:1.45}
+.card p b{color:var(--chalk)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 210px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard.c2 .n{background:var(--blue)} .stepcard.c3 .n{background:var(--mint)} .stepcard.c4 .n{background:var(--coral)}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+.vocab{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vocab .v{border:1.5px solid var(--edge);border-radius:999px;padding:7px 14px;font-size:.9rem;background:rgba(0,0,0,.2);color:var(--dim)}
+.vocab .v b{color:var(--chalk)}
+/* SVG animation (Papermorph-style living diagrams) */
+.sunspin{transform-box:fill-box;transform-origin:center;animation:sunspin 18s linear infinite}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+.flowdash{stroke-dasharray:10 8;animation:dashmove 1.1s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-18}}
+.twinkle{animation:twinkle 1.8s ease-in-out infinite alternate}
+.twinkle.d2{animation-delay:.6s}.twinkle.d3{animation-delay:1.1s}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.markerspin{transform-box:fill-box;transform-origin:center;animation:markerspin 6s ease-in-out infinite alternate}
+@keyframes markerspin{from{transform:rotate(0deg)}to{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.sunspin,.flowdash,.twinkle,.markerspin{animation:none}.step{transition:none}}
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-family:Georgia,serif;font-size:1.15rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 18px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Science <span class="chn">· Chapter 10</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>Earth Rotation and Day and Night</h1>
+  <p class="submeta">Grade 5 Science · <span class="teks">TEKS 5.8C</span> · Earth spins once a day — and that spin makes day and night.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard helpers) ---------- */
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+function pt(cx, cy, r, angleDeg) {
+  /* angle 0 = sun-facing point (leftmost), increasing: 90 top, 180 midnight (rightmost), 270 bottom */
+  var t = Math.PI + angleDeg * Math.PI / 180;
+  return [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+}
+/*
+ * Side view: Sun at left, Earth in the middle.
+ * The half facing the Sun is day; the far half is night.
+ * o.angle: where the marker (a town on Earth) sits, degrees from noon.
+ * o.labels, o.axis (tilted spin axis), o.spin (spin arrow), o.stars (night sky)
+ */
+function earthSunSVG(o) {
+  o = o || {};
+  var angle = (o.angle === undefined ? 0 : o.angle);
+  var labels = !!o.labels, axis = !!o.axis, spin = !!o.spin, stars = !!o.stars;
+  var cx = 375, cy = 180, r = 112;
+  var s = '';
+  if (stars) {
+    var stp = [[470, 48], [540, 90], [590, 150], [520, 300], [580, 250], [455, 315]];
+    for (var i = 0; i < stp.length; i++) {
+      s += '<circle class="twinkle' + (i % 3 === 1 ? ' d2' : (i % 3 === 2 ? ' d3' : '')) + '" cx="' + stp[i][0] + '" cy="' + stp[i][1] + '" r="3.5" fill="#f4efe2"></circle>';
+    }
+  }
+  /* Sun */
+  var sx = 82, sy = 180;
+  var rays = '';
+  for (var k = 0; k < 8; k++) {
+    var a = k * Math.PI / 4;
+    rays += '<line x1="' + (sx + Math.cos(a) * 44) + '" y1="' + (sy + Math.sin(a) * 44) +
+      '" x2="' + (sx + Math.cos(a) * 62) + '" y2="' + (sy + Math.sin(a) * 62) + '" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+  }
+  s += '<g class="sunspin">' + rays + '</g>';
+  s += '<circle cx="' + sx + '" cy="' + sy + '" r="36" fill="#f0b45a" stroke="#f4efe2" stroke-width="2"></circle>';
+  if (labels) s += '<text x="' + sx + '" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#f0b45a">Sun</text>';
+  /* sunlight arrows to Earth */
+  var ry = [118, 160, 200, 242];
+  for (k = 0; k < ry.length; k++) {
+    s += '<line class="flowdash" x1="150" y1="' + ry[k] + '" x2="240" y2="' + ry[k] + '" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+    s += '<polygon points="240,' + (ry[k] - 7) + ' 240,' + (ry[k] + 7) + ' 254,' + ry[k] + '" fill="#f0b45a"></polygon>';
+  }
+  /* Earth body + simple continents */
+  s += '<defs><clipPath id="earthclip"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"></circle></clipPath></defs>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#5aa7d6" stroke="#f4efe2" stroke-width="3"></circle>';
+  s += '<g clip-path="url(#earthclip)">';
+  s += '<ellipse cx="335" cy="140" rx="42" ry="28" fill="#8fd6b0" fill-opacity=".9"></ellipse>';
+  s += '<ellipse cx="380" cy="205" rx="34" ry="24" fill="#8fd6b0" fill-opacity=".9"></ellipse>';
+  s += '<ellipse cx="320" cy="235" rx="22" ry="16" fill="#8fd6b0" fill-opacity=".8"></ellipse>';
+  /* night half (far from the Sun) */
+  s += '<path d="M' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + (cy + r) + ' Z" fill="#1b2a52" fill-opacity=".82"></path>';
+  s += '</g>';
+  /* terminator: the line between day and night */
+  s += '<line x1="' + cx + '" y1="' + (cy - r) + '" x2="' + cx + '" y2="' + (cy + r) + '" stroke="#f4efe2" stroke-width="2" stroke-dasharray="6 6"></path>';
+  /* spin axis, tilted like a top */
+  if (axis) {
+    s += '<line x1="' + (cx - 26) + '" y1="' + (cy + 132) + '" x2="' + (cx + 26) + '" y2="' + (cy - 132) + '" stroke="#f4efe2" stroke-width="3" stroke-dasharray="8 6"></line>';
+    if (labels) {
+      s += '<text x="' + (cx + 40) + '" y="' + (cy - 132) + '" font-size="15" font-weight="700" fill="#f4efe2">North Pole</text>';
+      s += '<text x="' + (cx - 86) + '" y="' + (cy + 142) + '" font-size="15" font-weight="700" fill="#f4efe2">South Pole</text>';
+      s += '<text x="' + (cx - 150) + '" y="' + (cy + 128) + '" font-size="14" fill="#b9c6bc">tilted axis</text>';
+    }
+  }
+  /* marker town on the surface */
+  var m = pt(cx, cy, r, angle);
+  var mx = m[0], my = m[1];
+  s += '<g class="markerspin">';
+  s += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="11" fill="#f0b45a" stroke="#1e2e29" stroke-width="2.5"></circle>';
+  s += '<path d="M' + (mx - 6).toFixed(1) + ' ' + (my + 1).toFixed(1) + ' l6 -7 l6 7 M' + (mx - 4).toFixed(1) + ' ' + (my + 4).toFixed(1) + ' h8 v5 h-8z" fill="#1e2e29"></path>';
+  s += '</g>';
+  if (labels) s += '<text x="' + mx.toFixed(1) + '" y="' + (my - 18).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#f0b45a">⌂ a town</text>';
+  /* spin arrow curving over the top of Earth */
+  if (spin) {
+    s += '<path class="flowdash" d="M' + (cx - 95) + ' ' + (cy - 105) + ' Q ' + cx + ' ' + (cy - 185) + ' ' + (cx + 100) + ' ' + (cy - 100) + '" fill="none" stroke="#f4a48c" stroke-width="5" stroke-linecap="round"></path>';
+    s += '<polygon points="' + (cx + 100) + ',' + (cy - 100) + ' ' + (cx + 82) + ',' + (cy - 104) + ' ' + (cx + 96) + ',' + (cy - 118) + '" fill="#f4a48c"></polygon>';
+    if (labels) s += '<text x="' + cx + '" y="' + (cy - 165) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#f4a48c">Earth spins west → east</text>';
+  }
+  if (labels) {
+    s += '<text x="' + (cx - 58) + '" y="' + (cy + 8) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#1e2e29">DAY</text>';
+    s += '<text x="' + (cx + 58) + '" y="' + (cy + 8) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#f4efe2">NIGHT</text>';
+    s += '<text x="' + cx + '" y="' + (cy + r + 28) + '" text-anchor="middle" font-size="14" fill="#b9c6bc">half in sunshine · half in darkness</text>';
+  }
+  return '<svg viewBox="0 0 640 360" role="img" aria-label="Sunlight shining on one half of Earth: the sunny half has day, the dark half has night">' + s + '</svg>';
+}
+/* Viewed from above the North Pole: Earth spins counter-clockwise, west to east. */
+function topDownSVG() {
+  var cx = 320, cy = 185, r = 105, s = '';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#5aa7d6" stroke="#f4efe2" stroke-width="3"></circle>';
+  s += '<ellipse cx="' + (cx - 35) + '" cy="' + (cy - 30) + '" rx="36" ry="24" fill="#8fd6b0"></ellipse>';
+  s += '<ellipse cx="' + (cx + 42) + '" cy="' + (cy + 28) + '" rx="28" ry="20" fill="#8fd6b0"></ellipse>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#f4efe2"></circle>';
+  s += '<text x="' + cx + '" y="' + (cy + 30) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#f4efe2">North Pole</text>';
+  /* counter-clockwise spin arrow around the top */
+  s += '<path class="flowdash" d="M' + (cx + 70) + ' ' + (cy - 88) + ' A 115 115 0 1 0 ' + (cx + 92) + ' ' + (cy + 48) + '" fill="none" stroke="#f4a48c" stroke-width="5" stroke-linecap="round"></path>';
+  s += '<polygon points="' + (cx + 70) + ',' + (cy - 88) + ' ' + (cx + 84) + ',' + (cy - 70) + ' ' + (cx + 52) + ',' + (cy - 74) + '" fill="#f4a48c"></polygon>';
+  /* sunlight coming from the left */
+  s += '<line class="flowdash" x1="32" y1="' + (cy - 30) + '" x2="150" y2="' + (cy - 30) + '" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<line class="flowdash" x1="32" y1="' + cy + '" x2="150" y2="' + cy + '" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<line class="flowdash" x1="32" y1="' + (cy + 30) + '" x2="150" y2="' + (cy + 30) + '" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<circle cx="22" cy="' + cy + '" r="16" fill="#f0b45a" stroke="#f4efe2" stroke-width="2"></circle>';
+  s += '<text x="22" y="' + (cy + 42) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#f0b45a">Sun</text>';
+  s += '<text x="470" y="60" font-size="15" font-weight="700" fill="#f4a48c">seen from above the North Pole</text>';
+  s += '<text x="470" y="84" font-size="15" fill="#b9c6bc">spinning counter-clockwise</text>';
+  s += '<text x="470" y="106" font-size="15" fill="#b9c6bc">= west → east</text>';
+  return '<svg viewBox="0 0 640 360" role="img" aria-label="Earth seen from above the North Pole, spinning counter-clockwise, west to east">' + s + '</svg>';
+}
+/* What a person on the ground sees: the Sun's path across the sky. */
+function skyArcSVG() {
+  var s = '';
+  s += '<path d="M95 275 Q320 55 545 275" fill="none" stroke="#f0b45a" stroke-width="3.5" stroke-dasharray="10 8" class="flowdash"></path>';
+  /* suns along the path: morning, noon, evening */
+  var suns = [[140, 215], [320, 105], [500, 215]];
+  for (var i = 0; i < suns.length; i++) {
+    s += '<circle cx="' + suns[i][0] + '" cy="' + suns[i][1] + '" r="20" fill="#f0b45a" stroke="#f4efe2" stroke-width="2"></circle>';
+  }
+  s += '<polygon points="315,88 332,92 322,104" fill="#f0b45a"></polygon>';
+  /* ground and observer */
+  s += '<path d="M0 290 Q320 255 640 290 L640 360 L0 360 Z" fill="#2e4a3a" stroke="#8fd6b0" stroke-width="2"></path>';
+  s += '<circle cx="320" cy="290" r="9" fill="#f4efe2" stroke="#1e2e29" stroke-width="2"></circle>';
+  s += '<line x1="320" y1="299" x2="320" y2="326" stroke="#f4efe2" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<line x1="320" y1="308" x2="306" y2="296" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<line x1="320" y1="308" x2="334" y2="296" stroke="#f0b45a" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<line x1="320" y1="326" x2="311" y2="342" stroke="#f4efe2" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<line x1="320" y1="326" x2="329" y2="342" stroke="#f4efe2" stroke-width="4" stroke-linecap="round"></line>';
+  s += '<text x="340" y="295" font-size="15" font-weight="700" fill="#f4efe2">you, standing here</text>';
+  s += '<text x="95" y="300" text-anchor="middle" font-size="16" font-weight="800" fill="#f0b45a">🌅 EAST</text>';
+  s += '<text x="545" y="300" text-anchor="middle" font-size="16" font-weight="800" fill="#f4a48c">🌇 WEST</text>';
+  s += '<text x="320" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#f0b45a">highest at noon</text>';
+  return '<svg viewBox="0 0 640 360" role="img" aria-label="The Sun appears to travel from east in the morning, high at noon, to west in the evening">' + s + '</svg>';
+}
+/* Four moments of one town riding the spin. */
+function seqSVG() {
+  var s = '';
+  s += '<circle cx="38" cy="92" r="22" fill="#f0b45a" stroke="#f4efe2" stroke-width="2"></circle>';
+  s += '<text x="38" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#f0b45a">Sun</text>';
+  var cxlist = [165, 300, 435, 570], angles = [0, 90, 180, 270];
+  var labels = ['Noon ☀️', 'Sunset 🌇', 'Midnight 🌙', 'Sunrise 🌅'];
+  for (var i = 0; i < 4; i++) {
+    var cx = cxlist[i], cy = 92, r = 52;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#5aa7d6" stroke="#f4efe2" stroke-width="2.5"></circle>';
+    s += '<path d="M' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + (cy + r) + ' Z" fill="#1b2a52" fill-opacity=".82"></path>';
+    s += '<line class="flowdash" x1="' + (cx - 78) + '" y1="' + cy + '" x2="' + (cx - r - 14) + '" y2="' + cy + '" stroke="#f0b45a" stroke-width="3.5" stroke-linecap="round"></line>';
+    var m = pt(cx, cy, r, angles[i]);
+    s += '<circle cx="' + m[0].toFixed(1) + '" cy="' + m[1].toFixed(1) + '" r="8" fill="#f0b45a" stroke="#1e2e29" stroke-width="2"></circle>';
+    s += '<text x="' + cx + '" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#f4efe2">' + labels[i] + '</text>';
+    if (i < 3) s += '<text x="' + (cx + 68) + '" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#f4a48c">→</text>';
+  }
+  return '<svg viewBox="0 0 640 200" role="img" aria-label="One town riding Earths spin: noon, sunset, midnight, sunrise">' + s + '</svg>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 0, reasons: [
+    'Yes! Earth rotates — it spins on its axis about once every 24 hours. The half turned toward the Sun has day; the half turned away has night. Spin carries each place through both.',
+    'Revolution is Earth travelling around the Sun, taking about one year. That gives us the year and the seasons — far too slow to make day and night every day.',
+    'The Sun only looks as if it moves around Earth. Really, Earth is the one spinning west to east underneath the Sun, which makes the Sun appear to cross the sky.' ] },
+  qc2: { correct: 1, reasons: [
+    'Half of Earth always faces the Sun, so the opposite side cannot also be at noon. It has spun away from the Sun into darkness — it is night there.',
+    'Yes! Midnight. When Texas faces the Sun at noon, the opposite side of the round Earth faces away from the Sun, in the middle of its night. One spin, opposite times.',
+    'It cannot be morning everywhere at once. Sunrise happens only on the edge where a place is spinning into the sunlight; the side directly opposite noon is at midnight.' ] },
+  p1: { correct: 2, reasons: [
+    'One hour is only one twenty-fourth of a full spin. Earth needs about 24 hours — a whole day — to turn all the way around once.',
+    'A year is how long Earth takes to revolve around the Sun. One spin on its axis is much faster: about 24 hours, which is why we get day and night each day.',
+    'Yes! About 24 hours. One full rotation takes roughly one day, so every place gets one sunrise, one noon, one sunset and one midnight in that time.' ] },
+  p2: { correct: 0, reasons: [
+    'Yes! Earth spins west to east, turning you toward the Sun in the east at sunrise and carrying you away from it in the west at sunset. We move — the Sun only seems to.',
+    'Earth orbits the Sun once a year, not once a day, so that slow trip cannot make the Sun cross the sky every day. The daily spin does that.',
+    'The spinning top is a helpful picture of the axis — but the Sun appears to move east to west because Earth itself is rotating west to east underneath it.' ] },
+  p3: { correct: 1, reasons: [
+    'Those two are swapped. Spinning on the axis takes about 24 hours and causes day and night; travelling around the Sun takes about a year and relates to the year and seasons.',
+    'Yes! Rotation = Earth spinning on its tilted axis, about 24 hours, giving day and night. Revolution = Earth orbiting the Sun, about one year. Two different motions.',
+    'Rotation does not mean Earth travels around the Sun — that trip is called revolution. Rotation is the spin in place, like a top, and it is what makes day and night.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'Why does night follow day?', kicker: 'EC-6 Science · Chapter 10 · TEKS 5.8C', dur: 9500,
+    en: 'Earth rotation and day and night, Grade five, TEKS five point eight C. In the morning the Sun climbs up in the east. At noon it shines overhead. In the evening it sinks in the west — and night falls. But is something wrong with our eyes? What is really moving?',
+    zh: '地球自转与昼夜，五年级，TEKS 5.8C。早晨，太阳从东方升起；正午，阳光洒在头顶；傍晚，太阳沉入西方，夜晚来临。但这会不会是我们的眼睛在骗我们？真正在动的，是什么？',
+    html:
+      st(0.05, '<div class="diagwrap">' + skyArcSVG() + '</div>', 'scene') +
+      st(0.45, '<p class="note">From where we stand, the <span class="amber">Sun seems to travel</span> across the sky — east → noon → west.</p>', 'scene') +
+      st(0.75, '<p class="note">Today we find out <b>what is really moving</b> — and it is not the Sun.</p>', 'scene')
+  },
+  { id: 'spin', title: 'Earth is a spinning top', kicker: 'Rotation · One spin every 24 hours', dur: 10000,
+    en: 'Earth is a giant ball that spins like a top on an imaginary line through its middle, called its axis. North Pole at the top, South Pole at the bottom. Earth completes one full spin — one rotation — in about twenty-four hours.',
+    zh: '地球是一个巨大的球，像陀螺一样绕着贯穿中间的假想线——地轴——转动。顶部是北极，底部是南极。地球完成一次完整的自转，大约需要二十四小时。',
+    html:
+      st(0.05, '<div class="diagwrap">' + earthSunSVG({ angle: 0, labels: true, axis: true, spin: true }) + '</div>' +
+        '<div class="diaglabel">one <b>rotation</b> = one full spin on the tilted axis ≈ <b>24 hours</b></div>', 'scene') +
+      st(0.5, '<p class="note">The axis is slightly <b>tilted</b>, like the stick of a spinning top poking out at both poles.</p>', 'scene') +
+      st(0.78, '<div class="vocab"><span class="v"><b>axis</b> · <span class="amber">the line Earth spins around</span></span><span class="v"><b>rotation</b> · <span class="amber">one spin, ≈ 24 hours</span></span></div>', 'scene')
+  },
+  { id: 'daynight', title: 'Half in sunshine, half in darkness', kicker: 'Day side · Night side', dur: 10500,
+    en: 'Now look at the sunlight. The Sun lights up exactly one half of Earth at a time. The half facing the Sun has day. The far half, turned away from the Sun, is in darkness — it has night. The dashed line between them is where the Sun is just rising or setting.',
+    zh: '现在看看阳光。太阳一次只照亮地球的一半。朝向太阳的那一半是白天；背对太阳的另一半处于黑暗之中，是夜晚。中间的虚线，就是太阳刚刚升起或落下的地方。',
+    html:
+      st(0.05, '<div class="diagwrap">' + earthSunSVG({ angle: 0, labels: true, axis: true, stars: true }) + '</div>' +
+        '<div class="diaglabel">sunny half = <b>day</b> · dark half = <b>night</b> · dashed line = sunrise / sunset edge</div>', 'scene') +
+      st(0.5, '<div class="legend"><span><span class="sw day"></span> facing the Sun → day</span><span><span class="sw night"></span> turned away → night</span></div>', 'scene') +
+      st(0.78, '<p class="note">Earth is <b>round</b>, so it always has a day side and a night side — at the very same moment.</p>', 'scene')
+  },
+  { id: 'ride', title: 'Ride the spin: noon to midnight', kicker: 'Your town turns with Earth', dur: 11000,
+    en: 'Watch one town marked in gold. At noon it faces the Sun. As Earth keeps spinning, the town turns away: sunset, then the long night at midnight, then sunrise as it turns back into the sunlight. Day and night are not the Sun visiting us — they are Earth carrying us around.',
+    zh: '看那座金色标记的小镇。正午时它朝向太阳；随着地球不断自转，小镇转开：日落，然后是漫长的午夜，再转回阳光里迎来日出。昼夜不是太阳来拜访我们——而是地球带着我们转圈。',
+    html:
+      st(0.05, '<div class="diagwrap">' + seqSVG() + '</div>' +
+        '<div class="diaglabel">one town’s ride in one rotation: <b>noon → sunset → midnight → sunrise</b></div>', 'scene') +
+      st(0.5, '<div class="diagwrap">' + earthSunSVG({ angle: 90, labels: true, stars: true }) + '</div>' +
+        '<div class="diaglabel">here the gold town has turned to the edge — <b>sunset</b> for that town</div>', 'scene') +
+      st(0.8, '<p class="note">Earth carries us through day and night like passengers on a gently turning roundabout.</p>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn · What causes day and night?', dur: 8000, isQuiz: true,
+    en: 'Quick check one: what mainly causes day and night on Earth?',
+    zh: '小测一：地球上昼夜交替，主要是由什么引起的？',
+    html: st(0.05, quizHTML('qc1', 'What mainly causes day and night on Earth? ' +
+      '<span class="quizmini">' + earthSunSVG({ angle: 45 }) + '</span>',
+      ['Earth rotating once every 24 hours', 'Earth travelling around the Sun once a year', 'The Sun moving around Earth every day']), 'scene')
+  },
+  { id: 'clock', title: 'One spin is one whole day', kicker: '24 hours · Noon here, midnight there', dur: 10500,
+    en: 'One rotation takes about twenty-four hours, and that is exactly one day and one night for each place. And because Earth is round, noon in Texas means midnight on the opposite side of Earth, where it is the middle of the night. Same moment — opposite times.',
+    zh: '一次自转约需二十四小时，这正好是每个地方的一个白天加一个夜晚。由于地球是圆的，德克萨斯的正午，意味着地球另一侧正值午夜。同一个时刻，相反的时间。',
+    html:
+      st(0.05, '<div class="diagwrap">' + seqSVG() + '</div>' +
+        '<div class="diaglabel">24 hours = <b>one full rotation</b> = one day + one night</div>', 'scene') +
+      st(0.45, '<p class="note">It is <b>noon</b> where the town faces the Sun… and <b>midnight</b> for the town exactly opposite it. Both at once.</p>', 'scene') +
+      st(0.78, '<div class="cards"><div class="card"><div class="who">Facing the Sun</div><p><b>Day</b> — morning, noon and afternoon as it turns through the light.</p></div>' +
+        '<div class="card"><div class="who">Turned away</div><p><b>Night</b> — evening, midnight and the small hours in darkness.</p></div></div>', 'scene')
+  },
+  { id: 'direction', title: 'Why sunrise is in the east', kicker: 'West → east spin · The Sun seems to move west', dur: 11000,
+    en: 'Which way does Earth spin? Seen from above the North Pole, it spins counter-clockwise, from west to east. That is why the Sun rises in the east: your town is turning into the sunlight. And it sets in the west as you turn away. So the Sun seems to move east to west — only because we are the ones spinning underneath it.',
+    zh: '地球往哪个方向自转？从北极上方看，它逆时针自转，自西向东转。这就是太阳从东方升起的原因：你的小镇正转进阳光里。它在西方落下，是因为你转开了。所以太阳看起来自东向西移动——只是因为转动的是我们脚下的地球。',
+    html:
+      st(0.05, '<div class="diagwrap">' + topDownSVG() + '</div>' +
+        '<div class="diaglabel">from above the North Pole: <b>counter-clockwise = west → east</b></div>', 'scene') +
+      st(0.45, '<div class="diagwrap">' + skyArcSVG() + '</div>', 'scene') +
+      st(0.78, '<p class="note">Spinning <b>west → east</b> makes the Sun look as if it travels <span class="amber">east → west</span> across our sky.</p>', 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn · The other side of Earth', dur: 8000, isQuiz: true,
+    en: 'Quick check two: it is about noon in Texas. At the same moment, a city on the exact opposite side of Earth is most likely experiencing what?',
+    zh: '小测二：现在德克萨斯大约是正午。同一时刻，地球正对面的城市最可能正在经历什么？',
+    html: st(0.05, quizHTML('qc2', 'It is noon in Texas. The city opposite Texas, at the same moment, is most likely… ' +
+      '<span class="quizmini">' + earthSunSVG({ angle: 0, stars: true }) + '</span>',
+      ['Also at noon', 'In the middle of the night', 'Watching sunrise everywhere']), 'scene')
+  },
+  { id: 'summary', title: 'Rotation makes day and night', kicker: 'Remember · Spin vs. trip around the Sun', dur: 11000,
+    en: 'Remember: Earth rotates, spinning west to east on its tilted axis about once every twenty-four hours. The sunny half has day, the dark half has night, and the spin carries every town through both — which is why the Sun seems to rise in the east and set in the west. Do not mix this up with revolution, Earth’s year-long trip around the Sun.',
+    zh: '记住：地球自转，绕着倾斜的地轴自西向东转，一圈约二十四小时。向阳的一半是白天，背阳的一半是夜晚，自转带着每个小镇经历昼夜——这就是太阳看起来东升西落的原因。别把它和公转搞混：公转是地球绕太阳一年的旅行。',
+    html:
+      st(0.05, '<div class="steps3">' +
+        '<div class="stepcard"><span class="n">1</span><p><b>Rotation</b> — Earth spins on its tilted axis, west → east, about once every 24 hours.</p></div>' +
+        '<div class="stepcard c2"><span class="n">2</span><p><b>Day side</b> — the half facing the Sun is lit: morning, noon, afternoon.</p></div>' +
+        '<div class="stepcard c3"><span class="n">3</span><p><b>Night side</b> — the half turned away is dark: evening, midnight, night.</p></div>' +
+        '<div class="stepcard c4"><span class="n">4</span><p><b>Not revolution</b> — the year-long orbit around the Sun is a different motion.</p></div></div>', 'scene') +
+      st(0.55, '<p class="note">Sunrise in the <b>east</b> and sunset in the <b>west</b> are the footprints of the west → east spin.</p>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 5.8C', dur: 15000, isPractice: true,
+    en: 'Chapter practice. Answer each question, then check your work with the reasons. You have finished the chapter. Great job!',
+    zh: '章节练习。每题先作答，再查看理由。完成啦，辛苦了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · How long does Earth take to rotate once on its axis? ' +
+        '<span class="quizmini">' + earthSunSVG({ angle: 0, axis: true }) + '</span>',
+        ['About one hour', 'About one year', 'About 24 hours']), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · The Sun seems to cross our sky from east to west each day. Why?',
+        ['Earth spins west to east underneath it', 'Earth orbits the Sun once a day', 'Earth’s axis is tilted like a top']), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · Which pair matches the two motions correctly?',
+        ['Rotation = orbit around the Sun, 1 year · Revolution = spin, 24 hours',
+         'Rotation = spin on axis, 24 hours · Revolution = orbit around the Sun, 1 year',
+         'Rotation = trip around the Sun, 24 hours · Revolution = spin, 1 year']), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player (same as template/ch01 player pattern) ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — one west-to-east spin every 24 hours: sunny half day, dark half night. You ride the rotation every day!' : 'Review rotation versus revolution, then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var overall = ((idx + Math.min(1, elapsed / BEATS[idx].dur)) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>
