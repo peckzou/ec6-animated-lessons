@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding and Subtracting Fractions with Unlike Denominators — EC-6 Math Chapter 2</title>
+<meta name="description" content="Grade 5 math (TEKS 5.3H): add and subtract fractions with unlike denominators by finding a common denominator.">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+
+/* ---- board / stage ---- */
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.35rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:640px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.25}
+.math.big{font-size:clamp(1.9rem,5vw,3rem)}
+.math .op{color:var(--task);padding:0 .12em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .08em;line-height:1.15}
+.frac .num{border-bottom:2.5px solid currentColor;padding:0 .22em .02em}
+.frac .den{padding:.02em .22em 0}
+.frac.sm{font-size:.82em}
+.barwrap{width:min(560px,88%);margin:0 auto}
+.barwrap svg{width:100%;height:auto;display:block}
+.barlabel{font-size:.85rem;color:var(--dim);margin-top:4px}
+.seg{stroke:var(--chalk);stroke-width:3;fill:none;transition:fill .45s ease,opacity .45s ease;opacity:.35}
+.step.on .seg,.seg.always{opacity:1}
+.seg.f-amber{fill:var(--task);stroke:#8a5a1d}
+.seg.f-blue{fill:var(--blue);stroke:#3d6d86}
+.seg.f-coral{fill:var(--coral);stroke:#8a4a38}
+.seg.f-mint{fill:var(--mint);stroke:#3d6d55}
+.multi{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.multi .list{background:rgba(0,0,0,.18);border:1.5px dashed var(--edge);border-radius:12px;padding:12px 18px;font-family:Georgia,serif;font-size:1.2rem;line-height:1.6}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 230px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+
+/* staged reveals */
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+.step .seg{transition-delay:calc(var(--i,0)*90ms)}
+@media (prefers-reduced-motion:reduce){.step,.seg{transition:none}}
+
+/* ---- quizzes ---- */
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-family:Georgia,serif;font-size:1.15rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 18px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+
+/* ---- subtitles ---- */
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+
+/* ---- player controls ---- */
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Math <span class="chn">· Chapter 2</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>Adding &amp; Subtracting Fractions with Unlike Denominators</h1>
+  <p class="submeta">Grade 5 Math · <span class="teks">TEKS 5.3H</span> · Represent problems with unlike denominators, generate equivalent fractions, and solve using common denominators.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard math helpers) ---------- */
+function frac(n, d, cls) {
+  return '<span class="frac ' + (cls || '') + '"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+}
+/* a fraction bar: `parts` equal segments, first `shaded` filled */
+function bar(parts, shaded, fillCls, label) {
+  var w = 520, h = 72, seg = w / parts, s = '';
+  for (var i = 0; i < parts; i++) {
+    var filled = i < shaded ? ' filled ' + fillCls : '';
+    s += '<rect class="seg' + filled + '" style="--i:' + i + '" x="' + (i * seg + 1.5) + '" y="1.5" width="' + (seg - 3) + '" height="' + (h - 3) + '" rx="4"></rect>';
+  }
+  return '<div class="barwrap"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Fraction bar with ' + parts + ' equal parts, ' + shaded + ' shaded">' + s + '</svg>' +
+    (label ? '<div class="barlabel">' + label + '</div>' : '') + '</div>';
+}
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 1, reasons: [
+    '5 is just 2 + 3. Adding denominators does not make the pieces the same size, so 5 cannot be a common denominator.',
+    'Yes! 6 is the smallest number that is a multiple of both 2 and 3, so halves and thirds both rename to sixths.',
+    '9 is a multiple of 3, but it is not a multiple of 2. Halves cannot rename to ninths with whole-number pieces.' ] },
+  qc2: { correct: 1, reasons: [
+    'That added the tops (2 + 1 = 3) and the bottoms (3 + 4 = 7). We must rename first so the pieces match.',
+    'Yes! The common denominator is 12: two thirds = eight twelfths and one fourth = three twelfths, and 8 + 3 = 11.',
+    'That one has the right denominator (12) but the wrong numerator. Eight plus three is eleven, so the sum is 11/12.' ] },
+  p1: { correct: 1, reasons: [
+    '2/10 comes from adding 1 + 1 and 4 + 6. Denominators are not added — find a common denominator first.',
+    'Yes! The common denominator of 4 and 6 is 12: one fourth = three twelfths, one sixth = two twelfths, and 3 + 2 = 5.',
+    'Those pieces do not match: fourths and sixths are different sizes. Rename both to twelfths (or another common denominator) first.' ] },
+  p2: { correct: 0, reasons: [
+    'Yes! The common denominator is 12: five sixths = ten twelfths and one fourth = three twelfths, and 10 − 3 = 7.',
+
+    '4/2 comes from subtracting tops and bottoms (5 − 1 and 6 − 4). Rename to a common denominator first, then subtract only the numerators.',
+    '6/10 also subtracts the bottoms. Keep the common denominator (12) and subtract only the numerators: 10 − 3 = 7.' ] },
+  p3: { correct: 2, reasons: [
+    '4/12 reuses the denominators as if they already matched. First rename to a common denominator: eighths and fourths both become eighths.',
+    '4/8 only adds the numerators (3 + 1) and keeps 8, but one fourth must first be renamed to two eighths.',
+    'Yes! One fourth = two eighths, so three eighths + two eighths = five eighths. The denominator stays 8.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'A new puzzle', kicker: 'EC-6 Math · Chapter 2 · TEKS 5.3H', dur: 6000,
+    en: 'Adding and subtracting fractions with unlike denominators, Grade five, TEKS five point three H.',
+    zh: '异分母分数的加减法，五年级，TEKS 5.3H。',
+    html:
+      st(0.05, '<div class="math big">' + frac(1, 2, 'amber') + ' <span class="op">+</span> ' + frac(1, 3, 'blue') + '</div>', 'scene') +
+      st(0.35, '<div class="row"><div class="col">' + bar(2, 1, 'f-amber', 'one half') + '</div><div class="col">' + bar(3, 1, 'f-blue', 'one third') + '</div></div>', 'scene') +
+      st(0.65, '<p class="note">The pieces are <b>different sizes</b>. Today we make them match — then we can add and subtract.</p>', 'scene')
+  },
+  { id: 'problem', title: 'The problem', kicker: 'Step 1 · Look closely', dur: 7000,
+    en: 'Here is our problem: one half plus one third. The pieces are different sizes, so we cannot just add the tops and bottoms.',
+    zh: '题目：一/二 + 一/三。分块大小不同，所以不能直接把分子和分母相加。',
+    html:
+      st(0.05, '<div class="math">' + frac(1, 2, 'amber') + ' <span class="op">+</span> ' + frac(1, 3, 'blue') + ' <span class="op">= ?</span></div>', 'scene') +
+      st(0.3, '<div class="row"><div class="col">' + bar(2, 1, 'f-amber', 'halves — 2 big pieces') + '</div><div class="col">' + bar(3, 1, 'f-blue', 'thirds — 3 smaller pieces') + '</div></div>', 'scene') +
+      st(0.6, '<p class="note">✗ &nbsp;' + frac(1, 2) + ' + ' + frac(1, 3) + ' ≠ ' + frac(2, 5) + ' &nbsp;— we do <b>not</b> add the denominators.</p>', 'scene') +
+      st(0.82, '<p class="note">Adding only makes sense when the pieces are <span class="amber">the same size</span>.</p>', 'scene')
+  },
+  { id: 'common', title: 'Find a common denominator', kicker: 'Step 2 · Same-size pieces', dur: 8000,
+    en: 'We need same-size pieces. List multiples of two and three. Six is the first denominator they share, so six is our common denominator.',
+    zh: '我们需要大小相同的分块。列出2和3的倍数，6是两者共同的第一个分母，所以6是公分母。',
+    html:
+      st(0.05, '<p class="note">A <b>common denominator</b> is a size both fractions can use. List multiples:</p>', 'scene') +
+      st(0.3, '<div class="multi"><div class="list"><span class="amber">multiples of 2</span><br>2, 4, <b>6</b>, 8, 10 …</div>' +
+             '<div class="list"><span class="blue">multiples of 3</span><br>3, <b>6</b>, 9, 12 …</div></div>', 'scene') +
+      st(0.6, '<div class="math">smallest common multiple of 2 and 3 = <span class="amber">6</span></div>', 'scene') +
+      st(0.82, bar(6, 0, 'f-amber', 'sixths — pieces both fractions can share'), '')
+  },
+  { id: 'rename', title: 'Rename both fractions', kicker: 'Step 3 · Equivalent fractions', dur: 8000,
+    en: 'Rename one half as three sixths, and one third as two sixths. Each fraction keeps its value, but now the pieces match.',
+    zh: '把1/2改名为3/6，把1/3改名为2/6。数值不变，但现在分块大小一致了。',
+    html:
+      st(0.05, '<div class="row math">' + frac(1, 2, 'amber') + '<span class="op">=</span>' + frac(3, 6, 'amber') +
+               '<span class="note">(×3 on top and bottom)</span></div>', 'scene') +
+      st(0.3, bar(6, 3, 'f-amber', 'each half is cut into 3 sixths — 3 of the 6 pieces shaded'), '') +
+      st(0.55, '<div class="row math">' + frac(1, 3, 'blue') + '<span class="op">=</span>' + frac(2, 6, 'blue') +
+               '<span class="note">(×2 on top and bottom)</span></div>', 'scene') +
+      st(0.8, bar(6, 2, 'f-blue', 'each third is cut into 2 sixths — 2 of the 6 pieces shaded'), '')
+  },
+  { id: 'add', title: 'Add the numerators', kicker: 'Step 4 · Now add', dur: 7000,
+    en: 'Now add the numerators: three plus two equals five. Keep sixths: the answer is five sixths.',
+    zh: '现在分子相加：3 + 2 = 5。分母保持6，答案是5/6。',
+    html:
+      st(0.05, '<div class="math">' + frac(3, 6, 'amber') + ' <span class="op">+</span> ' + frac(2, 6, 'blue') + '</div>', 'scene') +
+      st(0.35, '<div class="row">' + bar(6, 3, 'f-amber', 'three sixths') + '<div class="math"><span class="op">+</span></div>' + bar(6, 2, 'f-blue', 'two sixths') + '</div>', 'scene') +
+      st(0.65, '<div class="math big">' + frac(3, 6, 'amber') + ' <span class="op">+</span> ' + frac(2, 6, 'blue') + ' <span class="op">=</span> <span class="coral">' + frac(5, 6) + '</span></div>', 'scene') +
+      st(0.85, '<p class="note">Add <b>3 + 2 = 5</b> on top. The denominator stays <b>6</b> — the piece size did not change.</p>', 'scene')
+  },
+  { id: 'subtract', title: 'Subtracting works the same way', kicker: 'Step 5 · A new example', dur: 8000,
+    en: 'Try subtracting with new denominators: two thirds minus one fourth. The common denominator is twelve, giving eight twelfths minus three twelfths equals five twelfths.',
+    zh: '再试减法：2/3 − 1/4。公分母是12，即8/12 − 3/12 = 5/12。',
+    html:
+      st(0.05, '<div class="math">' + frac(2, 3, 'amber') + ' <span class="op">−</span> ' + frac(1, 4, 'blue') + '</div>', 'scene') +
+      st(0.3, '<div class="row math">' + frac(2, 3, 'amber') + '<span class="op">=</span>' + frac(8, 12, 'amber') +
+              '<span class="note">(×4)</span><span class="op">−</span>' + frac(1, 4, 'blue') + '<span class="op">=</span>' + frac(3, 12, 'blue') +
+              '<span class="note">(×3)</span></div>', 'scene') +
+      st(0.6, '<div class="row">' + bar(12, 8, 'f-amber', 'eight twelfths') + '<div class="math"><span class="op">−</span></div>' + bar(12, 3, 'f-blue', 'three twelfths') + '</div>', 'scene') +
+      st(0.85, '<div class="math big">' + frac(8, 12) + ' <span class="op">−</span> ' + frac(3, 12) + ' <span class="op">=</span> <span class="coral">' + frac(5, 12) + '</span></div>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn', dur: 6500, isQuiz: true,
+    en: 'Quick check one: what is the smallest common denominator for one half and one third?',
+    zh: '小测一：1/2 和 1/3 的最小公分母是多少？',
+    html: st(0.05, quizHTML('qc1', 'What is the <b>smallest common denominator</b> for ' + frac(1, 2) + ' and ' + frac(1, 3) + '?',
+      ['5', '6', '9']), 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn', dur: 6500, isQuiz: true,
+    en: 'Quick check two: what is two thirds plus one fourth?',
+    zh: '小测二：2/3 + 1/4 等于多少？',
+    html: st(0.05, quizHTML('qc2', 'Choose: &nbsp;' + frac(2, 3) + ' + ' + frac(1, 4) + ' = ?',
+      [frac(3, 7), frac(11, 12), frac(9, 12)]), 'scene')
+  },
+  { id: 'summary', title: 'The three steps', kicker: 'Remember', dur: 8000,
+    en: 'Remember three steps: find a common denominator, rename both fractions, then add or subtract the numerators and keep the denominator.',
+    zh: '记住三步：找公分母；把两个分数改名；分子相加减，分母保持不变。',
+    html:
+      st(0.05, '<div class="steps3">' +
+        '<div class="stepcard"><span class="n">1</span><p><b>Find a common denominator</b> — the smallest multiple both denominators share.</p></div>' +
+        '<div class="stepcard"><span class="n">2</span><p><b>Rename both fractions</b> as equivalents with that denominator. The value does not change.</p></div>' +
+        '<div class="stepcard"><span class="n">3</span><p><b>Add or subtract the numerators.</b> Keep the denominator. Simplify if you can.</p></div></div>', 'scene') +
+      st(0.5, '<div class="math">' + frac(1, 2) + ' <span class="op">+</span> ' + frac(1, 3) + ' <span class="op">=</span> ' + frac(3, 6) + ' <span class="op">+</span> ' + frac(2, 6) + ' <span class="op">=</span> <span class="coral">' + frac(5, 6) + '</span></div>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 5.3H', dur: 9000, isPractice: true,
+    en: 'Chapter practice. Solve each problem, then check your work with the reasons. You have finished the chapter. Great job!',
+    zh: '章节练习。逐题解答并查看理由。完成啦，辛苦了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · Choose: &nbsp;' + frac(1, 4) + ' + ' + frac(1, 6) + ' = ?',
+        [frac(2, 10), frac(5, 12), frac(2, 12)]), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · Choose: &nbsp;' + frac(5, 6) + ' − ' + frac(1, 4) + ' = ?',
+        [frac(7, 12), frac(4, 2), frac(6, 10)]), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · Choose: &nbsp;' + frac(3, 8) + ' + ' + frac(1, 4) + ' = ?',
+        [frac(4, 12), frac(4, 8), frac(5, 8)]), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — unlike denominators are no match for you!' : 'Review the three steps, then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var b = BEATS[idx];
+  var p = Math.min(1, elapsed / b.dur);
+  var overall = ((idx + p) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>
