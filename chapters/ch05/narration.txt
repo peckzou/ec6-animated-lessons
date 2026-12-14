@@ -1,0 +1,10 @@
+Order of operations, Grade five, TEKS five point four F. Here is a problem: six plus three times two. Maya got eighteen, Leo got twelve. How can both be doing math?
+Parentheses say: do me first. The expression in parentheses, six plus three, equals nine, and only then do we multiply by two. Parentheses bundle those numbers together.
+Brackets are a second level of grouping. In two times the bracket containing six plus three, times two, minus four: first the parentheses, six plus three equals nine; then nine times two; then minus four inside the brackets; and last, times two outside.
+With no grouping symbols, multiplication and division come before addition and subtraction. Six plus three times two is twelve. And ten minus six divided by two: the division makes three, then ten minus three is seven.
+Multiplication and division are the same level, and addition and subtraction are the same level. Within one level, work left to right. Twelve minus four plus three is eleven, not five. And twenty divided by five times two is eight.
+Here is the whole order on one ladder. First, grouping symbols, innermost out. Second, multiplication and division, left to right. Third, addition and subtraction, left to right. That is the order of operations.
+Quick check one: what is the value of the expression: open parenthesis four plus two, close parenthesis, times three?
+Quick check two: what is eight plus six divided by two?
+Remember the three rungs: grouping symbols first, innermost out; then multiplication and division, left to right; then addition and subtraction, left to right.
+Chapter practice. Simplify each expression, then check your work with the reasons. You have finished the chapter. Great job!

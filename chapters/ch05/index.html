@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order of Operations — EC-6 Math Chapter 5</title>
+<meta name="description" content="Grade 5 math (TEKS 5.4F): simplify numerical expressions using parentheses, brackets, multiplication and division, then addition and subtraction.">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+
+/* ---- board / stage ---- */
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.35rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:680px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}.mint{color:var(--mint);font-weight:700}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.35}
+.math.big{font-size:clamp(1.9rem,5vw,3rem)}
+.math .op{color:var(--task);padding:0 .12em}
+.math .decimal{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.arrow{font-size:1.6rem;color:var(--task);font-weight:700}
+
+/* grouping boxes: parentheses / brackets as visible bundles */
+.grp{display:inline-block;border:3px solid var(--task);border-radius:14px;padding:2px 12px 4px;margin:0 2px;background:rgba(240,180,90,.10)}
+.grp.blue{border-color:var(--blue);background:rgba(134,201,232,.10)}
+.grp.coral{border-color:var(--coral);background:rgba(244,164,140,.10)}
+.grp.mint{border-color:var(--mint);background:rgba(143,214,176,.10)}
+.grp.square{border-radius:6px}
+.glabel{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.card{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px}
+.card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--task);margin-bottom:6px}
+.card p{margin:4px 0 0;color:var(--dim);line-height:1.45}
+.card p b{color:var(--chalk)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.flowwrap{width:min(640px,94%);margin:0 auto}
+.flowwrap svg{width:100%;height:auto;display:block}
+.barlabel{font-size:.85rem;color:var(--dim);margin-top:4px;text-align:center}
+
+/* PEMDAS ladder */
+.ladder{display:flex;flex-direction:column;gap:10px;width:min(620px,94%);margin:0 auto;text-align:left}
+.rung{display:flex;align-items:center;gap:14px;border:2px solid var(--edge);border-radius:12px;background:rgba(0,0,0,.22);padding:12px 16px}
+.rung .num{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:#1e2e29}
+.rung.r1 .num{background:var(--task)} .rung.r2 .num{background:var(--blue)} .rung.r3 .num{background:var(--mint)}
+.rung .rt{font-weight:700;font-size:1.05rem}
+.rung .rs{color:var(--dim);font-size:.92rem;line-height:1.4}
+
+/* staged reveals */
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.step{transition:none}}
+
+/* ---- quizzes ---- */
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-family:Georgia,serif;font-size:1.15rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 18px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 230px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard.c2 .n{background:var(--blue)} .stepcard.c3 .n{background:var(--mint)}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+
+/* ---- subtitles ---- */
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+
+/* ---- player controls ---- */
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Math <span class="chn">· Chapter 5</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>Order of Operations</h1>
+  <p class="submeta">Grade 5 Math · <span class="teks">TEKS 5.4F</span> · Simplify numerical expressions with grouping symbols — parentheses first, then × and ÷, then + and −.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard math helpers) ---------- */
+function dec(str, cls) {
+  return '<span class="decimal ' + (cls || '') + '">' + str + '</span>';
+}
+function op(sym) { return '<span class="op">' + sym + '</span>'; }
+/* a grouped bundle: cls adds colour, label is a small caption shown above via title row */
+function grp(inner, cls) {
+  return '<span class="grp ' + (cls || '') + '">' + inner + '</span>';
+}
+/* an SVG flow strip: boxes = [{top, bottom, fill}], joined by arrows */
+var FLOWFILL = { amber: '#f0b45a', blue: '#86c9e8', coral: '#f4a48c', mint: '#8fd6b0' };
+function flow(boxes, label) {
+  var w = 640, h = 150, bw = 170, gap = 25, x = Math.max(5, (w - (boxes.length * bw + (boxes.length - 1) * gap)) / 2), s = '';
+  s += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="none"></rect>';
+  for (var i = 0; i < boxes.length; i++) {
+    var b = boxes[i], fill = FLOWFILL[b.cls] || '#f0b45a';
+    s += '<rect x="' + x + '" y="35" width="' + bw + '" height="70" rx="12" fill="rgba(0,0,0,.25)" stroke="' + fill + '" stroke-width="3"></rect>';
+    s += '<text x="' + (x + bw / 2) + '" y="68" text-anchor="middle" font-size="26" font-family="Georgia,serif" fill="#f4efe2">' + b.top + '</text>';
+    s += '<text x="' + (x + bw / 2) + '" y="96" text-anchor="middle" font-size="17" fill="' + fill + '">' + b.bottom + '</text>';
+    if (i < boxes.length - 1) {
+      var ax = x + bw + 2;
+      s += '<path d="M' + ax + ' 70 L' + (ax + gap - 4) + ' 70" stroke="#f0b45a" stroke-width="4" fill="none"></path>';
+      s += '<path d="M' + (ax + gap - 12) + ' 62 L' + (ax + gap - 2) + ' 70 L' + (ax + gap - 12) + ' 78" stroke="#f0b45a" stroke-width="4" fill="none"></path>';
+    }
+    x += bw + gap;
+  }
+  return '<div class="flowwrap"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Step flow diagram">' + s + '</svg>' +
+    (label ? '<div class="barlabel">' + label + '</div>' : '') + '</div>';
+}
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 1, reasons: [
+    '10 adds only the 4 and the 2 — it never multiplies by 3, and it ignores the parentheses. Inside the parentheses: 4 + 2 = 6.',
+    'Yes! Parentheses come first: 4 + 2 = 6. Then multiply: 6 × 3 = 18. The parentheses make the addition happen before the multiplication.',
+    '14 adds 4 + 2 + ... no — 14 comes from multiplying 4 × 3 first and then adding 2. But the parentheses say 4 + 2 must be done first: 6 × 3 = 18.' ] },
+  qc2: { correct: 1, reasons: [
+    '7 works strictly left to right: (8 + 6) ÷ 2 = 7. But division is done before addition, so the 6÷2 part happens first.',
+    'Yes! Division comes before addition: 6 ÷ 2 = 3, then 8 + 3 = 11. Multiplication and division always beat addition and subtraction.',
+    '14 double-counts the 6 — it adds 8 + 6 and still divides something by 2. Follow the order: divide first (6 ÷ 2 = 3), then add (8 + 3 = 11).' ] },
+  p1: { correct: 1, reasons: [
+    '18 works strictly left to right: (5 + 4) × 2 = 18. But with no parentheses, multiplication comes before addition, so 4 × 2 happens first.',
+    'Yes! Multiply first: 4 × 2 = 8. Then add: 5 + 8 = 13. No grouping symbols means × and ÷ go before + and −.',
+    '11 treats the × like a + sign: 5 + 4 + 2 = 11. The × means multiply 4 × 2 = 8 first, and only then add the 5.' ] },
+  p2: { correct: 0, reasons: [
+    'Yes! Innermost first: (2 + 3) = 5, then 5 × 4 = 20 inside the brackets, then 20 − 5 = 15. Work out from the inside of the brackets to the outside.',
+    '9 ignores the parentheses and multiplies first: 2 + (3 × 4) − 5 = 9. But (2 + 3) is grouped, so that addition must happen before the × 4.',
+    '25 gets 20 from (2 + 3) × 4, but then adds the 5 instead of subtracting it. The last step is 20 − 5 = 15.' ] },
+  p3: { correct: 0, reasons: [
+    'Yes! No grouping symbols, so × and ÷ first: 3 × 5 = 15. Then left to right with + and −: 4 + 15 = 19, 19 − 2 = 17.',
+    '33 works strictly left to right: (4 + 3) × 5 − 2 = 33. But multiplication beats addition, so 3 × 5 = 15 happens first.',
+    '13 subtracts inside a group that is not there: 4 + 3 × (5 − 2) = 13. Without parentheses, 5 − 2 is not done first — 3 × 5 = 15 is.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'Two answers? One must be wrong', kicker: 'EC-6 Math · Chapter 5 · TEKS 5.4F', dur: 7500,
+    en: 'Order of operations, Grade five, TEKS five point four F. Here is a problem: six plus three times two. Maya got eighteen, Leo got twelve. How can both be doing math?',
+    zh: '运算顺序，五年级，TEKS 5.4F。算式 6 + 3 × 2，Maya 得到 18，Leo 得到 12，怎么会不一样？',
+    html:
+      st(0.05, '<div class="math big">' + dec('6') + op('+') + dec('3') + op('×') + dec('2') + '</div>', 'scene') +
+      st(0.35, '<div class="cards">' +
+        '<div class="card"><div class="who">Maya · left to right</div><div class="math">' + dec('6') + op('+') + dec('3') + ' = 9, &nbsp;9' + op('×') + dec('2 = 18') + '</div><p>She did every step <b>in order, from the left</b>.</p></div>' +
+        '<div class="card"><div class="who">Leo · multiplication first</div><div class="math">' + dec('3') + op('×') + dec('2') + ' = 6, &nbsp;6' + op('+') + dec('6 = 12') + '</div><p>He did the <b>multiplication before the addition</b>.</p></div></div>', 'scene') +
+      st(0.7, '<p class="note">Only one answer can be right. Mathematicians agree on a <b>shared order</b> for every step — today we learn it.</p>', 'scene')
+  },
+  { id: 'parens', title: 'Parentheses go first', kicker: 'Step 1 · Grouping symbols', dur: 8500,
+    en: 'Parentheses say: do me first. The expression in parentheses, six plus three, equals nine, and only then do we multiply by two. Parentheses bundle those numbers together.',
+    zh: '括号的意思是：先算我。(6 + 3) 先算出 9，再乘以 2。括号把里面的数捆在一起，先算完。',
+    html:
+      st(0.05, '<div class="math big">' + grp(dec('6') + op('+') + dec('3')) + op('×') + dec('2') + '</div>', 'scene') +
+      st(0.3, flow([
+        { top: '6 + 3 = 9', bottom: 'inside ( ) first', cls: 'amber' },
+        { top: '9 × 2 = 18', bottom: 'then multiply', cls: 'blue' }
+      ], 'the bundle in parentheses is finished before anything outside it'), 'scene') +
+      st(0.6, '<div class="math">' + grp(dec('6') + op('+') + dec('3')) + op('×') + dec('2') + '<span class="op">=</span>' + dec('9') + op('×') + dec('2') + '<span class="op">=</span><span class="mint">18</span></div>' +
+        '<p class="note">Compare: <b>6 + (3 × 2) = 12</b>. Same numbers, different bundles, different answers — parentheses change the order.</p>', 'scene')
+  },
+  { id: 'brackets', title: 'Brackets: work from the inside out', kicker: 'Step 2 · Two levels of grouping', dur: 9500,
+    en: 'Brackets are a second level of grouping. In two times the bracket containing six plus three, times two, minus four: first the parentheses, six plus three equals nine; then nine times two; then minus four inside the brackets; and last, times two outside.',
+    zh: '方括号是第二层分组。2 × [(6 + 3) × 2 − 4]：先算括号里 6+3=9，再乘 2、减 4，最后乘外面的 2，由内向外。',
+    html:
+      st(0.05, '<div class="math big">' + dec('2') + op('×') + '<span class="grp square coral">[' + grp(dec('6') + op('+') + dec('3')) + op('×') + dec('2') + op('−') + dec('4') + ']</span></div>', 'scene') +
+      st(0.3, flow([
+        { top: '(6 + 3) = 9', bottom: 'innermost first', cls: 'amber' },
+        { top: '9 × 2 − 4 = 14', bottom: 'finish the [ ]', cls: 'coral' },
+        { top: '2 × 14 = 28', bottom: 'outside last', cls: 'mint' }
+      ], 'inside → outside: parentheses, then brackets, then the rest'), 'scene') +
+      st(0.65, '<div class="math">' + dec('2') + op('×') + '<span class="grp square coral">[' + dec('9') + op('×') + dec('2') + op('−') + dec('4') + ']</span> <span class="op">=</span> ' + dec('2') + op('×') + '<span class="grp square coral">[14]</span> <span class="op">=</span> <span class="mint">28</span></div>', 'scene') +
+      st(0.88, '<p class="note">Rule: <b>innermost grouping first</b>, moving outward — ( ) before [ ], just like opening boxes inside boxes.</p>', 'scene')
+  },
+  { id: 'muldiv', title: '× and ÷ before + and −', kicker: 'Step 3 · Multiplication and division', dur: 9000,
+    en: 'With no grouping symbols, multiplication and division come before addition and subtraction. Six plus three times two is twelve. And ten minus six divided by two: the division makes three, then ten minus three is seven.',
+    zh: '没有括号时，先乘除后加减。6 + 3 × 2 = 12；10 − 6 ÷ 2：先算 6÷2=3，再算 10−3=7。',
+    html:
+      st(0.05, '<div class="row">' +
+        '<div class="col"><div class="math">' + dec('6') + op('+') + grp('<span class="blue">3' + op('×') + '2</span>', 'blue') + '</div><div class="barlabel">3 × 2 = 6 first</div></div>' +
+        '<div class="arrow">→</div>' +
+        '<div class="col"><div class="math"><span class="mint">12</span></div><div class="barlabel">6 + 6 = 12</div></div></div>', 'scene') +
+      st(0.35, '<div class="row">' +
+        '<div class="col"><div class="math">' + dec('10') + op('−') + grp('<span class="blue">6' + op('÷') + '2</span>', 'blue') + '</div><div class="barlabel">6 ÷ 2 = 3 first</div></div>' +
+        '<div class="arrow">→</div>' +
+        '<div class="col"><div class="math">' + dec('10') + op('−') + dec('3') + '<span class="op">=</span><span class="mint">7</span></div><div class="barlabel">then subtract</div></div></div>', 'scene') +
+      st(0.65, '<p class="note">That settles our opening problem: <b>6 + 3 × 2 = 12</b> — Leo was right, because <span class="blue">× and ÷ jump the queue</span> ahead of + and −.</p>', 'scene')
+  },
+  { id: 'leftright', title: 'Same level? Go left to right', kicker: 'Step 4 · Ties go left to right', dur: 9000,
+    en: 'Multiplication and division are the same level, and addition and subtraction are the same level. Within one level, work left to right. Twelve minus four plus three is eleven, not five. And twenty divided by five times two is eight.',
+    zh: '乘除是同一级，加减是同一级，同一级内从左往右算。12 − 4 + 3 = 11，不是 5；20 ÷ 5 × 2 = 8。',
+    html:
+      st(0.05, '<div class="math">' + dec('12') + op('−') + dec('4') + op('+') + dec('3') + '<span class="op">=</span>' + grp('<span class="mint">12' + op('−') + '4</span>', 'mint') + op('+') + dec('3') + '<span class="op">=</span>' + dec('8') + op('+') + dec('3') + '<span class="op">=</span><span class="mint">11</span></div>' +
+        '<p class="note">+ and − tie, so go <b>left to right</b>: 12 − 4 = 8, then 8 + 3 = 11. (With parentheses, 12 − (4 + 3) = 5 would be different!)</p>', 'scene') +
+      st(0.4, '<div class="math">' + dec('20') + op('÷') + dec('5') + op('×') + dec('2') + '<span class="op">=</span>' + grp('<span class="blue">20' + op('÷') + '5</span>', 'blue') + op('×') + dec('2') + '<span class="op">=</span>' + dec('4') + op('×') + dec('2') + '<span class="op">=</span><span class="mint">8</span></div>' +
+        '<p class="note">× and ÷ tie too — <b>left to right</b>, not “all × first”: 20 ÷ 5 = 4, then 4 × 2 = 8.</p>', 'scene') +
+      st(0.7, '<p class="note">Memory hint: think of <b>teams</b>. The ×÷ team plays before the +− team, and inside a team it is <b>left to right</b>.</p>', 'scene')
+  },
+  { id: 'ladder', title: 'The order ladder', kicker: 'Step 5 · Put it together', dur: 8500,
+    en: 'Here is the whole order on one ladder. First, grouping symbols, innermost out. Second, multiplication and division, left to right. Third, addition and subtraction, left to right. That is the order of operations.',
+    zh: '把顺序放在一架梯子上：第一层分组符号由内向外；第二层乘除，从左往右；第三层加减，从左往右。这就是运算顺序。',
+    html:
+      st(0.05, '<div class="ladder">' +
+        '<div class="rung r1"><span class="num">1</span><span><span class="rt">Grouping — ( ) then [ ]</span><br><span class="rs">Work out the innermost bundle first, then move outward.</span></span></div>' +
+        '<div class="rung r2"><span class="num">2</span><span><span class="rt">× and ÷ — left to right</span><br><span class="rs">Multiplication and division share a level; whichever comes first on the left goes first.</span></span></div>' +
+        '<div class="rung r3"><span class="num">3</span><span><span class="rt">+ and − — left to right</span><br><span class="rs">Addition and subtraction share a level, also left to right.</span></span></div></div>', 'scene') +
+      st(0.45, '<div class="math">' + dec('2') + op('×') + '<span class="grp square coral">[' + grp(dec('6') + op('+') + dec('3')) + op('×') + dec('2') + op('−') + dec('4') + ']</span> <span class="op">=</span> <span class="mint">28</span></div>' +
+        '<p class="note">Check any hard problem rung by rung: <b>grouping, then ×÷, then +−</b>. You may hear “Please Excuse My Dear Aunt Sally” — exponents are not part of today’s TEKS 5.4F problems.</p>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn', dur: 6500, isQuiz: true,
+    en: 'Quick check one: what is the value of the expression: open parenthesis four plus two, close parenthesis, times three?',
+    zh: '小测一：(4 + 2) × 3 等于多少？',
+    html: st(0.05, quizHTML('qc1', 'What is ' + grp(dec('4') + op('+') + dec('2')) + op('×') + dec('3') + ' ?',
+      [dec('10'), dec('18'), dec('14')]), 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn', dur: 6500, isQuiz: true,
+    en: 'Quick check two: what is eight plus six divided by two?',
+    zh: '小测二：8 + 6 ÷ 2 等于多少？',
+    html: st(0.05, quizHTML('qc2', 'What is ' + dec('8') + op('+') + dec('6') + op('÷') + dec('2') + ' ?',
+      [dec('7'), dec('11'), dec('14')]), 'scene')
+  },
+  { id: 'summary', title: 'The three rungs', kicker: 'Remember', dur: 8000,
+    en: 'Remember the three rungs: grouping symbols first, innermost out; then multiplication and division, left to right; then addition and subtraction, left to right.',
+    zh: '记住三层：先算分组符号（由内向外）；再算乘除（从左往右）；最后算加减（从左往右）。',
+    html:
+      st(0.05, '<div class="steps3">' +
+        '<div class="stepcard"><span class="n">1</span><p><b>Grouping first.</b> Parentheses ( ), then brackets [ ] — innermost to outermost.</p></div>' +
+        '<div class="stepcard c2"><span class="n">2</span><p><b>× and ÷ next</b>, left to right. They share one level and beat + and −.</p></div>' +
+        '<div class="stepcard c3"><span class="n">3</span><p><b>+ and − last</b>, left to right. They share one level too.</p></div></div>', 'scene') +
+      st(0.5, '<div class="math">' + dec('6') + op('+') + dec('3') + op('×') + dec('2') + '<span class="op">=</span><span class="mint">12</span> &nbsp;·&nbsp; ' + grp(dec('6') + op('+') + dec('3')) + op('×') + dec('2') + '<span class="op">=</span><span class="mint">18</span></div>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 5.4F', dur: 10000, isPractice: true,
+    en: 'Chapter practice. Simplify each expression, then check your work with the reasons. You have finished the chapter. Great job!',
+    zh: '章节练习。逐题化简并查看理由。完成啦，辛苦了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · Simplify: &nbsp;' + dec('5') + op('+') + dec('4') + op('×') + dec('2') + ' = ?',
+        [dec('18'), dec('13'), dec('11')]), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · Simplify: &nbsp;<span class="grp square coral">[' + grp(dec('2') + op('+') + dec('3')) + op('×') + dec('4') + ']</span>' + op('−') + dec('5') + ' = ?',
+        [dec('15'), dec('9'), dec('25')]), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · Simplify: &nbsp;' + dec('4') + op('+') + dec('3') + op('×') + dec('5') + op('−') + dec('2') + ' = ?',
+        [dec('17'), dec('33'), dec('13')]), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player (same as template/ch01 player pattern) ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — every operation is in its place!' : 'Review the three rungs, then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var b = BEATS[idx];
+  var p = Math.min(1, elapsed / b.dur);
+  var overall = ((idx + p) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>
