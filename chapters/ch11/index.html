@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Regions — EC-6 Social Studies Chapter 11</title>
+<meta name="description" content="Grade 4 social studies (TEKS 4.6A): identify the physical and human features of the four Texas regions — Gulf Coastal Plains, North Central Plains, Great Plains, and Mountains and Basins.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Cpath d='M12 14h20v7h6l5 4 3 12-4 4-8 2-4 8-3 6-2-5-4-8-7-4-4-8z' fill='%2386c9e8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#16211d; --board:#1e2e29; --panel:#263a33; --panel2:#1a2924;
+  --chalk:#f4efe2; --dim:#b9c6bc; --faint:#7f9389;
+  --task:#f0b45a; --blue:#86c9e8; --coral:#f4a48c; --mint:#8fd6b0; --bad:#f28b82;
+  --edge:rgba(244,239,226,.22); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 800px at 50% 0%,#31463d 0%,var(--board) 45%,var(--page) 100%);
+  color:var(--chalk); min-height:100vh; padding:18px 14px 28px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,226,.05) 1px,transparent 1px);background-size:26px 26px;}
+a{color:var(--task)}
+.wrap{max-width:1020px;margin:0 auto;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand .chn{color:var(--task);font-weight:600}
+.chip{font-size:.82rem;color:var(--dim);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.18)}
+.chip b{color:var(--task)}
+h1{font-size:clamp(1.25rem,3vw,1.7rem);margin:2px 0 2px;font-weight:650}
+.submeta{color:var(--dim);font-size:.9rem;margin:0 0 14px}
+.submeta .teks{color:var(--task);font-weight:600}
+.board{
+  background:linear-gradient(180deg,#24382f,#1d2d27);
+  border:2px solid rgba(244,239,226,.32);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.25);
+  padding:clamp(16px,3.5vw,34px);min-height:410px;display:flex;flex-direction:column;
+}
+.kicker{color:var(--task);font-weight:700;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-align:center;margin:0 0 6px}
+.stage-title{text-align:center;font-size:clamp(1.3rem,3.4vw,2.1rem);font-weight:650;margin:0 0 18px}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:260px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.note{color:var(--dim);font-size:clamp(.92rem,2vw,1.05rem);max-width:680px;margin:0;line-height:1.45}
+.note b{color:var(--chalk)}
+.amber{color:var(--task);font-weight:700}.blue{color:var(--blue);font-weight:700}.coral{color:var(--coral);font-weight:700}.mint{color:var(--mint);font-weight:700}
+.diagwrap{width:min(620px,94%);margin:0 auto}
+.diagwrap.small{width:min(480px,88%)}
+.diagwrap svg{width:100%;height:auto;display:block}
+.mini{display:inline-block;width:min(300px,80vw);vertical-align:middle}
+.mini svg{width:100%;height:auto;display:block}
+.quizmini{display:inline-block;width:min(210px,52vw);vertical-align:middle;margin:6px 0 2px}
+.quizmini svg{width:100%;height:auto;display:block}
+.diaglabel{font-size:.88rem;color:var(--dim);text-align:center;margin-top:-6px}
+.diaglabel b{color:var(--chalk)}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;justify-content:center;font-size:.9rem;color:var(--dim)}
+.legend .sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.sw.gulf{background:#5aa7d6}.sw.north{background:#8fd6b0}.sw.great{background:#f0b45a}.sw.mountain{background:#e88a6a}
+.card{background:rgba(0,0,0,.22);border:1.5px solid var(--edge);border-radius:12px;padding:14px 18px;max-width:340px;text-align:left}
+.card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--task);margin-bottom:6px}
+.card .who.gulf{color:var(--blue)}.card .who.north{color:var(--mint)}.card .who.great{color:var(--task)}.card .who.mountain{color:var(--coral)}
+.card p{margin:4px 0 0;color:var(--dim);line-height:1.5}
+.card p b{color:var(--chalk)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.steps3{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:left}
+.stepcard{flex:1 1 210px;max-width:300px;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:12px;padding:14px 16px}
+.stepcard .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--task);color:#1e2e29;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard.c2 .n{background:var(--blue)} .stepcard.c3 .n{background:var(--mint)} .stepcard.c4 .n{background:var(--coral)}
+.stepcard p{margin:0;color:var(--dim);line-height:1.45}
+.stepcard p b{color:var(--chalk)}
+.vocab{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vocab .v{border:1.5px solid var(--edge);border-radius:999px;padding:7px 14px;font-size:.9rem;background:rgba(0,0,0,.2);color:var(--dim)}
+.vocab .v b{color:var(--chalk)}
+/* SVG animation (Papermorph-style living diagrams) */
+.flowdash{stroke-dasharray:10 8;animation:dashmove 1.1s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-18}}
+.wavebob{animation:wavebob 2.2s ease-in-out infinite alternate}
+@keyframes wavebob{from{transform:translateY(0)}to{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.flowdash,.wavebob{animation:none}.step{transition:none}}
+.step{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.step.on{opacity:1;transform:none}
+.quiz{width:min(680px,100%);text-align:left;background:rgba(0,0,0,.2);border:1.5px solid var(--edge);border-radius:14px;padding:16px 18px}
+.quiz .qprompt{font-family:Georgia,serif;font-size:clamp(1.12rem,2.6vw,1.4rem);margin:0 0 12px;line-height:1.5}
+.quiz .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{font:inherit;font-size:1.02rem;cursor:pointer;color:var(--chalk);
+  background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 16px;min-width:96px}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--task);outline:none}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{border-color:var(--mint);background:rgba(143,214,176,.18)}
+.opt.wrong{border-color:var(--bad);background:rgba(242,139,130,.16)}
+.feedback{margin:12px 0 0;line-height:1.5;font-size:.98rem;border-radius:10px;padding:10px 14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(143,214,176,.14);border:1px solid var(--mint)}
+.feedback.good::before{content:"✓ Right! "}
+.feedback.bad{background:rgba(242,139,130,.12);border:1px solid var(--bad)}
+.feedback.bad::before{content:"Not quite. "}
+.finishmsg{width:min(680px,100%);text-align:center;background:rgba(240,180,90,.13);border:2px dashed var(--task);
+  border-radius:14px;padding:16px 18px;line-height:1.55;display:none}
+.finishmsg.show{display:block}
+.finishmsg .big{font-size:1.3rem;font-weight:700;color:var(--task);display:block;margin-bottom:4px}
+.subs{margin-top:14px;background:rgba(0,0,0,.28);border:1px solid var(--edge);border-radius:12px;padding:12px 18px;min-height:74px}
+.subs .en{margin:0;font-size:1.05rem;line-height:1.45}
+.subs .zh{margin:4px 0 0;color:var(--task);font-size:.98rem;line-height:1.5}
+.controls{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cbtn{font:inherit;cursor:pointer;color:var(--chalk);background:var(--panel);border:2px solid var(--edge);
+  border-radius:999px;padding:9px 18px;font-weight:600}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--task);outline:none}
+.cbtn.primary{background:var(--task);color:#1e2e29;border-color:var(--task);min-width:118px}
+.cbtn:disabled{opacity:.4;cursor:default}
+.beatlabel{color:var(--dim);font-size:.88rem;white-space:nowrap}
+.beatlabel b{color:var(--chalk)}
+.progress{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--edge);cursor:pointer;position:relative;min-width:140px}
+.progress .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--task),var(--coral));transition:width .12s linear}
+.ticks{display:flex;justify-content:space-between;color:var(--faint);font-size:.72rem;margin-top:5px;letter-spacing:.02em}
+.hint{color:var(--faint);font-size:.82rem;margin-top:8px}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit;font-size:.78rem}
+:focus-visible{outline:2px solid var(--task);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">EC-6 Social Studies <span class="chn">· Chapter 11</span></div>
+    <div><span class="chip" id="scoreChip">Quick checks <b>0/2</b> · Practice <b>0/3</b></span></div>
+  </div>
+  <h1>Texas Regions</h1>
+  <p class="submeta">Grade 4 Social Studies · <span class="teks">TEKS 4.6A</span> · Identify the physical and human features of the four regions of Texas.</p>
+
+  <div class="board" id="board">
+    <p class="kicker" id="kicker"></p>
+    <h2 class="stage-title" id="stageTitle"></h2>
+    <div id="stage" aria-live="off"></div>
+  </div>
+
+  <div class="subs" aria-live="polite">
+    <p class="en" id="narrEn"></p>
+    <p class="zh" id="narrZh" lang="zh-CN"></p>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" id="prevBtn" type="button" aria-label="Previous beat">◀ Prev</button>
+    <button class="cbtn primary" id="playBtn" type="button" aria-label="Play or pause">❚❚ Pause</button>
+    <button class="cbtn" id="nextBtn" type="button" aria-label="Next beat">Next ▶</button>
+    <div style="flex:1 1 180px">
+      <div class="progress" id="progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click to jump to a beat"><div class="fill" id="progressFill"></div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <span class="beatlabel" id="beatLabel"></span>
+  </div>
+  <p class="hint">Keyboard: <kbd>←</kbd> previous beat · <kbd>→</kbd> next beat · <kbd>Space</kbd> play / pause · <kbd>Home</kbd> first beat · <kbd>End</kbd> last beat</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- helpers (Papermorph-style chalkboard helpers) ---------- */
+function st(at, inner, cls) {
+  return '<div class="step ' + (cls || '') + '" data-at="' + at + '">' + inner + '</div>';
+}
+var TX_UID = 0;
+/*
+ * Simplified Texas map (not to scale), split into the four textbook regions.
+ * o.highlight: 'all' | 'gulf' | 'north' | 'great' | 'mountain' | 'none'
+ * o.labels: region names; o.cities: city dots for the highlighted (or all) region.
+ */
+function texasSVG(o) {
+  o = o || {};
+  var hl = o.highlight || 'all';
+  var showLabels = !!o.labels, showCities = !!o.cities;
+  TX_UID++;
+  var uid = 'tx' + TX_UID;
+  var cols = { gulf: '#5aa7d6', north: '#8fd6b0', great: '#f0b45a', mountain: '#e88a6a' };
+  function fillFor(key) {
+    if (hl === 'all') return cols[key];
+    if (hl === key) return cols[key];
+    return '#43554c';
+  }
+  function labelOp(key) { return (hl === 'all' || hl === key) ? '1' : '.35'; }
+  var outline = 'M70 20 H210 V82 H268 L330 92 L405 104 L472 116 L488 148 L478 218 L452 244 L384 258 L316 282 L274 314 L248 358 L238 388 L218 362 L184 322 L158 278 L138 224 L108 182 L28 166 L62 118 Z';
+  var regionPolys = [
+    ['great', '70,20 210,20 210,82 268,92 292,140 262,196 196,190 210,145 190,118 70,115'],
+    ['mountain', '62,118 190,118 210,145 196,190 184,252 238,278 262,322 248,358 238,388 218,362 184,322 158,278 138,224 108,182 28,166'],
+    ['north', '292,140 330,92 405,104 472,116 488,148 478,218 452,244 384,258 340,262 300,238 262,196'],
+    ['gulf', '262,196 380,220 478,218 452,244 384,258 316,282 274,314 248,358 238,388 262,322 238,278 196,252']
+  ];
+  var s = '';
+  s += '<defs><clipPath id="' + uid + '"><path d="' + outline + '"></path></clipPath></defs>';
+  s += '<path d="' + outline + '" fill="#31463d"></path>';
+  s += '<g clip-path="url(#' + uid + ')">';
+  for (var i = 0; i < regionPolys.length; i++) {
+    s += '<polygon points="' + regionPolys[i][1] + '" fill="' + fillFor(regionPolys[i][0]) +
+      '" stroke="#f4efe2" stroke-width="2.5" stroke-dasharray="7 5" fill-opacity=".92"></polygon>';
+  }
+  s += '</g>';
+  s += '<path d="' + outline + '" fill="none" stroke="#f4efe2" stroke-width="3.5" stroke-linejoin="round"></path>';
+  /* Gulf of Mexico label + animated waves along the coast */
+  if (hl === 'all' || hl === 'gulf' || hl === 'none') {
+    s += '<g class="wavebob" stroke="#86c9e8" stroke-width="3" fill="none" stroke-linecap="round">';
+    s += '<path d="M300 332 q10 -8 20 0 q10 8 20 0"></path><path d="M360 318 q10 -8 20 0 q10 8 20 0"></path><path d="M415 292 q10 -8 20 0 q10 8 20 0"></path>';
+    s += '</g>';
+    if (showLabels) s += '<text x="382" y="356" text-anchor="middle" font-size="16" font-style="italic" fill="#86c9e8">Gulf of Mexico</text>';
+  }
+  /* compass */
+  s += '<g stroke="#f4efe2" stroke-width="2.5" fill="none"><line x1="560" y1="86" x2="560" y2="52"></line></g>';
+  s += '<polygon points="560,40 553,58 567,58" fill="#f4efe2"></polygon>';
+  s += '<text x="560" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#f4efe2">N</text>';
+  /* region labels */
+  if (showLabels) {
+    s += '<g font-weight="800" text-anchor="middle">';
+    s += '<text x="142" y="66" font-size="17" fill="#1e2e29" opacity="' + labelOp('great') + '">Great Plains</text>';
+    s += '<text x="112" y="240" font-size="15" fill="#1e2e29" opacity="' + labelOp('mountain') + '">Mountains</text>';
+    s += '<text x="112" y="259" font-size="15" fill="#1e2e29" opacity="' + labelOp('mountain') + '">&amp; Basins</text>';
+    s += '<text x="368" y="182" font-size="15" fill="#1e2e29" opacity="' + labelOp('north') + '">North Central</text>';
+    s += '<text x="368" y="200" font-size="15" fill="#1e2e29" opacity="' + labelOp('north') + '">Plains</text>';
+    s += '<text x="352" y="288" font-size="15" fill="#1e2e29" opacity="' + labelOp('gulf') + '">Gulf Coastal</text>';
+    s += '<text x="352" y="306" font-size="15" fill="#1e2e29" opacity="' + labelOp('gulf') + '">Plains</text>';
+    s += '</g>';
+  }
+  /* city dots */
+  if (showCities) {
+    var citySets = {
+      all: [['Amarillo', 132, 52], ['Lubbock', 168, 132], ['El Paso', 58, 172], ['Dallas–Fort Worth', 398, 152], ['Houston', 418, 252]],
+      gulf: [['Houston', 418, 252], ['Galveston', 440, 272], ['Corpus Christi', 282, 298]],
+      north: [['Dallas–Fort Worth', 398, 152], ['Waco', 352, 208]],
+      great: [['Amarillo', 132, 52], ['Lubbock', 168, 132]],
+      mountain: [['El Paso', 58, 172], ['Big Bend', 205, 305]]
+    };
+    var set = citySets[hl] || citySets.all;
+    for (var c = 0; c < set.length; c++) {
+      var cx = set[c][1], cy = set[c][2], name = set[c][0];
+      var anchor = (cx > 400 ? 'end' : 'start');
+      var tx = (cx > 400 ? cx - 10 : cx + 10);
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#f4efe2" stroke="#1e2e29" stroke-width="2.5"></circle>';
+      s += '<text x="' + tx + '" y="' + (cy + 4) + '" text-anchor="' + anchor + '" font-size="14" font-weight="700" fill="#f4efe2" style="paint-order:stroke" stroke="#1e2e29" stroke-width="3.5">' + name + '</text>';
+    }
+  }
+  return '<svg viewBox="0 0 640 410" role="img" aria-label="Simplified map of Texas and its four regions">' + s + '</svg>';
+}
+function quizHTML(qid, promptHTML, options) {
+  var btns = '';
+  for (var i = 0; i < options.length; i++) {
+    btns += '<button type="button" class="opt" data-q="' + qid + '" data-i="' + i + '">' + options[i] + '</button>';
+  }
+  return '<div class="quiz" data-qid="' + qid + '"><p class="qprompt">' + promptHTML + '</p>' +
+    '<div class="opts">' + btns + '</div>' +
+    '<p class="feedback" id="fb-' + qid + '" aria-live="polite"></p></div>';
+}
+/* reasons[i]: feedback shown when option i is chosen (reasons[correct] praises) */
+var QUESTIONS = {
+  qc1: { correct: 0, reasons: [
+    'Yes! Ports such as Houston and Galveston, the Piney Woods forests, flat low land, and rice farms are all clues of the Gulf Coastal Plains along the sea.',
+    'The Great Plains are the flat, high, dry Panhandle country of Amarillo and Lubbock. They have no Gulf ports and no pine forests.',
+    'Mountains and Basins is the far-west desert region of El Paso and Big Bend. It has rugged mountains, not a coastline, ports, or rice farms.' ] },
+  qc2: { correct: 1, reasons: [
+    'The North Central Plains have rolling hills and prairies with big cities such as Dallas–Fort Worth. El Paso, Big Bend, and desert basins are far to the west.',
+    'Yes! El Paso, Big Bend National Park, rugged mountains, and dry desert basins all belong to the Mountains and Basins region of the Trans-Pecos.',
+    'The Gulf Coastal Plains are flat and low beside the sea, with ports and piney woods. Desert basins and rugged mountains are features of the far west instead.' ] },
+  p1: { correct: 1, reasons: [
+    'The Gulf Coastal Plains are low and humid beside the sea, with ports and rice farms. Flat, high, dry plains with Amarillo and Lubbock are in the north-west.',
+    'Yes! The Great Plains (High Plains and Panhandle) are flat, high, dry, and windy — home to Amarillo, Lubbock, wheat, sorghum, and cattle ranching.',
+    'Mountains and Basins is rugged desert country in the far west. The wheat-growing flatlands of Amarillo and Lubbock lie in the Great Plains instead.' ] },
+  p2: { correct: 0, reasons: [
+    'Yes! A region is an area whose places share similar features. In Texas we group places by their physical features from nature and their human features from people.',
+    'Weather can differ from place to place inside one region, and similar weather alone does not make a region. Regions are grouped by shared physical and human features.',
+    'A city is a place where many people live together. A region is much bigger — it can contain many cities, farms, forests, and empty land that share similar features.' ] },
+  p3: { correct: 2, reasons: [
+    'The Rio Grande is a river shaped by nature, so it is a physical feature. A port with shipping jobs was built and run by people, so it is a human feature.',
+    'Mountains are landforms shaped by nature, so they are a physical feature. A port with shipping jobs was built and run by people, so it is a human feature.',
+    'Yes! The Port of Houston and its shipping jobs are human features, because people built the port and do the work there. Rivers and mountains are physical features from nature.' ] }
+};
+var ANSWERS = {};
+var SCORES = { qc: 0, practice: 0 };
+
+/* ---------- beats ---------- */
+var BEATS = [
+  { id: 'intro', title: 'One state, many landscapes', kicker: 'EC-6 Social Studies · Chapter 11 · TEKS 4.6A', dur: 10000,
+    en: 'Texas Regions, Grade four, TEKS four point six A. Texas is huge, and one trip across the state passes through many different landscapes. Why can one state have coasts and pine forests, rolling prairies, flat high plains, and rocky desert mountains?',
+    zh: '德克萨斯的各大区域，四年级，TEKS 4.6A。德克萨斯幅员辽阔，横穿全州的旅程会经过许多不同的地貌。同一个州，为什么既有海岸和松林，又有起伏的草原、平坦的高原，还有岩石嶙峋的沙漠山地？',
+    html:
+      st(0.05, '<div class="diagwrap small">' + texasSVG({ highlight: 'none' }) + '</div>' +
+        '<div class="diaglabel">one huge state (second-largest in the U.S.) — <b>but not all the same</b></div>', 'scene') +
+      st(0.45, '<p class="note">Drive west from the coast and the land keeps changing: <span class="blue">sea coast</span> → <span class="mint">rolling prairies</span> → <span class="amber">flat high plains</span> → <span class="coral">desert mountains</span>.</p>', 'scene') +
+      st(0.75, '<p class="note">Today we learn how geographers sort Texas into <b>four regions</b> — and how to tell them apart.</p>', 'scene')
+  },
+  { id: 'regions', title: 'What is a region?', kicker: 'Region = shared physical + human features', dur: 11000,
+    en: 'Geographers divide a big place into regions. A region is an area whose places share similar physical and human features. Physical features come from nature, such as land, climate, water, plants, and animals. Human features are made or shaped by people, such as cities, roads, farms, and jobs. Texas has four regions.',
+    zh: '地理学家把一个大地方划分为若干区域。区域是指其各地共享相似的自然特征和人文特征的地区。自然特征来自大自然，如地形、气候、水、植物和动物；人文特征由人类创造或塑造，如城市、道路、农场和工作。德克萨斯有四个区域。',
+    html:
+      st(0.05, '<div class="diagwrap">' + texasSVG({ highlight: 'all', labels: true, cities: true }) + '</div>' +
+        '<div class="diaglabel">Texas has <b>four regions</b> (simplified map, not to scale)</div>', 'scene') +
+      st(0.45, '<div class="legend"><span><span class="sw gulf"></span>Gulf Coastal Plains</span><span><span class="sw north"></span>North Central Plains</span><span><span class="sw great"></span>Great Plains</span><span><span class="sw mountain"></span>Mountains &amp; Basins</span></div>', 'scene') +
+      st(0.72, '<div class="cards"><div class="card"><div class="who">Physical features · from nature</div><p>Landforms (mountains, plains, coast), <b>climate</b>, rivers and water, plants and animals.</p></div>' +
+        '<div class="card"><div class="who">Human features · made by people</div><p><b>Cities</b>, roads, farms, ports, and jobs such as ranching or shipping.</p></div></div>', 'scene')
+  },
+  { id: 'gulf', title: 'Gulf Coastal Plains: coast & piney woods', kicker: 'Region 1 · Flat, low, humid, by the sea', dur: 11500,
+    en: 'First, the Gulf Coastal Plains stretch along the Gulf of Mexico and the east. The land is flat and low, the air is warm and humid, and rivers flow to the sea. Piney Woods forests grow in the east. People built busy port cities such as Houston and Galveston, and farmers grow rice and raise cattle.',
+    zh: '首先是墨西哥湾沿岸平原，沿墨西哥湾和东部延伸。这里地势平坦低洼，空气温暖潮湿，河流流入大海，东部生长着松林。人们在这里建起了休斯顿、加尔维斯顿等繁忙的港口城市，农民种植水稻、饲养牛群。',
+    html:
+      st(0.05, '<div class="diagwrap">' + texasSVG({ highlight: 'gulf', labels: true, cities: true }) + '</div>' +
+        '<div class="diaglabel"><b>Gulf Coastal Plains</b> — the blue region along the sea</div>', 'scene') +
+      st(0.45, '<div class="cards"><div class="card"><div class="who gulf">Physical features</div><p><b>Flat, low</b> land by the Gulf of Mexico · warm, <b>humid</b> climate · rivers flow to the sea · <b>Piney Woods</b> forest in the east.</p></div>' +
+        '<div class="card"><div class="who gulf">Human features</div><p>Busy <b>port cities</b>: Houston, Galveston, Corpus Christi · shipping and fishing jobs · <b>rice</b> farms and cattle.</p></div></div>', 'scene') +
+      st(0.75, '<p class="note">Clues to spot it: <b>coast + ports + pine trees + rice</b>.</p>', 'scene')
+  },
+  { id: 'north', title: 'North Central Plains: hills & prairies', kicker: 'Region 2 · Rolling hills in the middle of Texas', dur: 11500,
+    en: 'Next, the North Central Plains cover the middle of Texas. Rolling hills and wide prairies cross this region, with a mix of oak and pine trees called the Cross Timbers. Dallas and Fort Worth grew into big cities here. Ranchers raise cattle, and farmers grow wheat and cotton on the rich prairie soil.',
+    zh: '接着是中北部平原，覆盖德克萨斯中部。这里有连绵的丘陵和广阔的草原，还有橡树与松树混生的克罗斯廷伯斯林带。达拉斯和沃斯堡在这里发展成大城市；牧场主饲养牛群，农民在肥沃的草原土壤上种植小麦和棉花。',
+    html:
+      st(0.05, '<div class="diagwrap">' + texasSVG({ highlight: 'north', labels: true, cities: true }) + '</div>' +
+        '<div class="diaglabel"><b>North Central Plains</b> — the green region in the middle</div>', 'scene') +
+      st(0.45, '<div class="cards"><div class="card"><div class="who north">Physical features</div><p><b>Rolling hills</b> and wide <b>prairies</b> · rivers such as the Brazos and Colorado · <b>Cross Timbers</b> — a mix of oak and pine · rich blackland soil.</p></div>' +
+        '<div class="card"><div class="who north">Human features</div><p>Big cities <b>Dallas–Fort Worth</b> and Waco · cattle <b>ranching</b> · wheat and cotton farms · busy highways.</p></div></div>', 'scene') +
+      st(0.75, '<p class="note">Clues to spot it: <b>rolling hills + prairies + big inland cities</b>.</p>', 'scene')
+  },
+  { id: 'qc1', title: 'Quick check 1', kicker: 'Your turn · Ports, pines, and rice', dur: 8500, isQuiz: true,
+    en: 'Quick check one: a port city on the Gulf Coast, piney woods, and rice farms point to which region?',
+    zh: '小测一：墨西哥湾沿岸的港口城市、松林和水稻农场，指向哪个区域？',
+    html: st(0.05, quizHTML('qc1', 'A port city on the Gulf Coast, piney woods, and rice farms point to which region? ' +
+      '<span class="quizmini">' + texasSVG({ highlight: 'gulf' }) + '</span>',
+      ['Gulf Coastal Plains', 'Great Plains', 'Mountains &amp; Basins']), 'scene')
+  },
+  { id: 'great', title: 'Great Plains: the flat, high north-west', kicker: 'Region 3 · High Plains & Panhandle · Dry and windy', dur: 11500,
+    en: 'West and north of them lie the Great Plains, including the High Plains and the Panhandle. This land is flat, high, dry, and windy, with short grasses and few trees. Amarillo and Lubbock are its cities. Wheat, sorghum, and cattle ranching thrive here, and farmers irrigate crops with water pumped from underground.',
+    zh: '在它们以西和以北是广阔的大平原，包括高平原和狭长地带。这里地势平坦、海拔高、干燥多风，短草丛生、树木稀少。阿马里洛和拉伯克是这里的城市。小麦、高粱和牛群牧场在这里兴盛，农民抽取地下水来灌溉作物。',
+    html:
+      st(0.05, '<div class="diagwrap">' + texasSVG({ highlight: 'great', labels: true, cities: true }) + '</div>' +
+        '<div class="diaglabel"><b>Great Plains</b> — the amber region in the north-west (Panhandle &amp; High Plains)</div>', 'scene') +
+      st(0.45, '<div class="cards"><div class="card"><div class="who great">Physical features</div><p><b>Flat and high</b> (about 3,000–4,000 feet) · <b>dry and windy</b> climate · short grasses, few trees · underground water in the Ogallala Aquifer.</p></div>' +
+        '<div class="card"><div class="who great">Human features</div><p>Cities <b>Amarillo and Lubbock</b> · <b>wheat and sorghum</b> farms · cattle ranching · center-pivot irrigation sprinklers.</p></div></div>', 'scene') +
+      st(0.75, '<p class="note">Clues to spot it: <b>flat + high + dry + windy</b>, with wheat fields as far as you can see.</p>', 'scene')
+  },
+  { id: 'mountain', title: 'Mountains & Basins: the far-west desert', kicker: 'Region 4 · Trans-Pecos · Rugged and dry', dur: 11500,
+    en: 'Far west in the Trans-Pecos are the Mountains and Basins. Rugged mountains rise above dry desert basins, and the Rio Grande cuts through canyons. This region holds El Paso, Big Bend, and Guadalupe Peak, the highest point in Texas. People live far apart here and must save scarce water.',
+    zh: '在最西边的特兰斯-佩科斯地区，是山地与盆地。崎岖的山脉高耸于干旱的沙漠盆地之上，格兰德河穿过峡谷。这里有埃尔帕索、大弯和德克萨斯最高峰瓜达卢佩峰。人们居住分散，必须珍惜稀缺的水资源。',
+    html:
+      st(0.05, '<div class="diagwrap">' + texasSVG({ highlight: 'mountain', labels: true, cities: true }) + '</div>' +
+        '<div class="diaglabel"><b>Mountains &amp; Basins</b> — the coral region of the far west (Trans-Pecos)</div>', 'scene') +
+      st(0.45, '<div class="cards"><div class="card"><div class="who mountain">Physical features</div><p><b>Rugged mountains</b> and dry desert <b>basins</b> · the <b>Rio Grande</b> · Guadalupe Peak, the <b>highest point in Texas</b> · very little rain.</p></div>' +
+        '<div class="card"><div class="who mountain">Human features</div><p>Border city <b>El Paso</b> · national parks such as <b>Big Bend</b> · small ranches and mining · people spread far apart and <b>save water</b>.</p></div></div>', 'scene') +
+      st(0.75, '<p class="note">Clues to spot it: <b>mountains + desert + Rio Grande + El Paso</b>.</p>', 'scene')
+  },
+  { id: 'qc2', title: 'Quick check 2', kicker: 'Your turn · Desert mountains in the west', dur: 8500, isQuiz: true,
+    en: 'Quick check two: El Paso, Big Bend National Park, desert basins, and rugged mountains point to which region?',
+    zh: '小测二：埃尔帕索、大弯国家公园、沙漠盆地和崎岖的山脉，指向哪个区域？',
+    html: st(0.05, quizHTML('qc2', 'El Paso, Big Bend National Park, desert basins, and rugged mountains point to which region? ' +
+      '<span class="quizmini">' + texasSVG({ highlight: 'mountain' }) + '</span>',
+      ['North Central Plains', 'Mountains &amp; Basins', 'Gulf Coastal Plains']), 'scene')
+  },
+  { id: 'summary', title: 'Two questions identify any region', kicker: 'Remember · Physical clues + human clues', dur: 11500,
+    en: 'So to identify any Texas region, ask two questions. What did nature shape here: the land, climate, water, plants, and animals? And what did people build here: the cities, farms, roads, ports, and jobs? Matching those clues to the map tells you the region.',
+    zh: '所以，要识别德克萨斯的任何区域，就问两个问题：大自然在这里塑造了什么——地形、气候、水、植物和动物？人们在这里建了什么——城市、农场、道路、港口和工作？把这些线索与地图对照，就能知道是哪个区域。',
+    html:
+      st(0.05, '<div class="steps3">' +
+        '<div class="stepcard c2"><span class="n">1</span><p><b>Gulf Coastal Plains</b> — flat, low, humid coast; ports, Piney Woods, rice.</p></div>' +
+        '<div class="stepcard c3"><span class="n">2</span><p><b>North Central Plains</b> — rolling hills &amp; prairies; Dallas–Fort Worth, cattle, wheat, cotton.</p></div>' +
+        '<div class="stepcard"><span class="n">3</span><p><b>Great Plains</b> — flat, high, dry &amp; windy; Amarillo, Lubbock, wheat, irrigation.</p></div>' +
+        '<div class="stepcard c4"><span class="n">4</span><p><b>Mountains &amp; Basins</b> — rugged desert mountains; El Paso, Big Bend, Rio Grande.</p></div></div>', 'scene') +
+      st(0.55, '<div class="cards"><div class="card"><div class="who">Question 1 · Nature?</div><p>What <b>physical features</b> are here — land, climate, water, plants, animals?</p></div>' +
+        '<div class="card"><div class="who">Question 2 · People?</div><p>What <b>human features</b> are here — cities, farms, roads, ports, jobs?</p></div></div>', 'scene')
+  },
+  { id: 'practice', title: 'Chapter practice', kicker: 'Chapter practice · TEKS 4.6A', dur: 16000, isPractice: true,
+    en: 'Chapter practice. Answer each question, then check your work with the reasons. Great job — you can now read the four regions of Texas on a map!',
+    zh: '章节练习。每题先作答，再查看理由。做得好——你现在能看懂地图上的德克萨斯四大区域了！',
+    html:
+      st(0.05, quizHTML('p1', 'Practice 1 · Flat, high, dry plains with Amarillo, Lubbock, wheat, and cattle — which region? ' +
+        '<span class="quizmini">' + texasSVG({ highlight: 'great' }) + '</span>',
+        ['Gulf Coastal Plains', 'Great Plains', 'Mountains &amp; Basins']), 'scene') +
+      st(0.35, quizHTML('p2', 'Practice 2 · What is a region?',
+        ['An area whose places share similar physical and human features', 'A place where every day has exactly the same weather', 'A city where many people live']), 'scene') +
+      st(0.65, quizHTML('p3', 'Practice 3 · Which of these is a human feature? ' +
+        '<span class="quizmini">' + texasSVG({ highlight: 'gulf' }) + '</span>',
+        ['The Rio Grande river', 'Rugged desert mountains', 'The Port of Houston and its shipping jobs']), 'scene') +
+      st(0.9, '<div class="finishmsg" id="finishMsg"><span class="big">🎉 Chapter complete!</span><span id="finishText">Answer the three practice questions to see your score.</span></div>', 'scene')
+  }
+];
+
+/* ---------- player (same as template/ch01 player pattern) ---------- */
+var idx = 0, playing = true, elapsed = 0, lastTs = null;
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+
+function quizDone(qid) { return ANSWERS[qid] !== undefined; }
+function updateScoreChip() {
+  $('scoreChip').innerHTML = 'Quick checks <b>' + SCORES.qc + '/2</b> · Practice <b>' + SCORES.practice + '/3</b>';
+}
+function updateFinish() {
+  var done = ['p1', 'p2', 'p3'].every(quizDone);
+  var msg = $('finishMsg');
+  if (msg && done) {
+    msg.classList.add('show');
+    $('finishText').textContent = 'You scored ' + SCORES.practice + '/3 on the chapter practice and ' +
+      SCORES.qc + '/2 on the quick checks. ' +
+      (SCORES.practice === 3 ? 'Perfect — coast and ports, rolling prairies, flat high plains, and desert mountains: you can read all four Texas regions!' : 'Use the two questions — what did nature shape, and what did people build? — then press Prev to replay any beat.');
+  }
+}
+function restoreQuizzes() {
+  var quizzes = stage.querySelectorAll('.quiz');
+  for (var q = 0; q < quizzes.length; q++) {
+    var box = quizzes[q], qid = box.getAttribute('data-qid');
+    if (!quizDone(qid)) continue;
+    var chosen = ANSWERS[qid], data = QUESTIONS[qid];
+    var opts = box.querySelectorAll('.opt');
+    var i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      if (i === data.correct) opts[i].classList.add('correct');
+      else if (i === chosen) opts[i].classList.add('wrong');
+    }
+    var fb = $('fb-' + qid);
+    fb.textContent = data.reasons[chosen];
+    fb.className = 'feedback show ' + (chosen === data.correct ? 'good' : 'bad');
+  }
+  updateFinish();
+}
+function render() {
+  var b = BEATS[idx];
+  $('kicker').textContent = b.kicker;
+  $('stageTitle').textContent = b.title;
+  $('narrEn').textContent = b.en;
+  $('narrZh').textContent = b.zh;
+  $('beatLabel').innerHTML = '<b>Beat ' + (idx + 1) + '</b> / ' + BEATS.length + ' · ' + b.id;
+  stage.innerHTML = b.html;
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === BEATS.length - 1;
+  revealSteps();
+  restoreQuizzes();
+  updateProgress(0);
+}
+function goTo(i, autoplay) {
+  idx = Math.max(0, Math.min(BEATS.length - 1, i));
+  elapsed = 0;
+  if (autoplay === false) { playing = false; elapsed = BEATS[idx].dur; }
+  else if (autoplay === true) { playing = true; }
+  syncPlayBtn();
+  render();
+  if (!playing) revealSteps();
+}
+function syncPlayBtn() {
+  playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function revealSteps() {
+  var b = BEATS[idx], p = Math.min(1, elapsed / b.dur);
+  var steps = stage.querySelectorAll('.step');
+  for (var i = 0; i < steps.length; i++) {
+    var at = parseFloat(steps[i].getAttribute('data-at') || '0');
+    if (p >= at) steps[i].classList.add('on');
+  }
+}
+function updateProgress(extra) {
+  var overall = ((idx + Math.min(1, elapsed / BEATS[idx].dur)) / BEATS.length) * 100;
+  $('progressFill').style.width = overall + '%';
+  $('progress').setAttribute('aria-valuenow', String(Math.round(overall)));
+}
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  var dt = ts - lastTs; lastTs = ts;
+  if (playing) {
+    var b = BEATS[idx];
+    elapsed += dt;
+    if (elapsed >= b.dur) {
+      if (idx < BEATS.length - 1 && !b.isQuiz && !b.isPractice) {
+        goTo(idx + 1, true);
+      } else {
+        elapsed = b.dur; playing = false; syncPlayBtn();
+      }
+    }
+    revealSteps();
+    updateProgress();
+  }
+  window.requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click', function () {
+  if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+  playing = !playing;
+  syncPlayBtn();
+  if (!playing) revealSteps();
+});
+prevBtn.addEventListener('click', function () { goTo(idx - 1, playing); });
+nextBtn.addEventListener('click', function () { goTo(idx + 1, playing); });
+$('progress').addEventListener('click', function (e) {
+  var r = this.getBoundingClientRect();
+  var fracPos = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  goTo(Math.floor(fracPos * BEATS.length), playing);
+});
+document.addEventListener('keydown', function (e) {
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight') { goTo(idx + 1, playing); }
+  else if (e.key === 'ArrowLeft') { goTo(idx - 1, playing); }
+  else if (e.key === 'Home') { goTo(0, playing); }
+  else if (e.key === 'End') { goTo(BEATS.length - 1, playing); }
+  else if (e.key === ' ' && tag !== 'BUTTON') {
+    e.preventDefault();
+    if (!playing && elapsed >= BEATS[idx].dur) elapsed = 0;
+    playing = !playing; syncPlayBtn(); if (!playing) revealSteps();
+  }
+});
+/* instant quiz feedback */
+stage.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.opt') : null;
+  if (!btn || btn.disabled) return;
+  var qid = btn.getAttribute('data-q'), chosen = parseInt(btn.getAttribute('data-i'), 10);
+  var data = QUESTIONS[qid]; if (!data) return;
+  ANSWERS[qid] = chosen;
+  var isCorrect = chosen === data.correct;
+  var isPracticeQ = qid.charAt(0) === 'p';
+  if (isCorrect) { if (isPracticeQ) SCORES.practice++; else SCORES.qc++; }
+  var box = btn.closest('.quiz');
+  var opts = box.querySelectorAll('.opt');
+  var i;
+  for (i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === data.correct) opts[i].classList.add('correct');
+    else if (i === chosen) opts[i].classList.add('wrong');
+  }
+  var fb = $('fb-' + qid);
+  fb.textContent = data.reasons[chosen];
+  fb.className = 'feedback show ' + (isCorrect ? 'good' : 'bad');
+  updateScoreChip();
+  updateFinish();
+});
+/* beat ticks labels */
+(function () {
+  var html = '';
+  for (var i = 0; i < BEATS.length; i++) html += '<span>' + (i + 1) + '. ' + BEATS[i].title + '</span>';
+  $('ticks').innerHTML = html;
+})();
+updateScoreChip();
+if (reduced) { playing = false; }
+syncPlayBtn();
+render();
+if (!playing) { elapsed = BEATS[idx].dur; revealSteps(); updateProgress(); }
+window.requestAnimationFrame(tick);
+</script>
+</body>
+</html>
